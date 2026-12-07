@@ -1467,6 +1467,183 @@ body.dragging iframe{pointer-events:none}
 @media (max-width:1250px){ #app .pt-grid,#app .pt-steps{grid-template-columns:repeat(2,minmax(0,1fr))} #app .pt-steps div:nth-child(2){border-right:none} }
 @media (max-width:700px){ #app .pt-grid,#app .pt-steps{grid-template-columns:1fr} #app .pt-steps div{border-right:none;border-bottom:1px solid var(--border)} }
 
+
+/* ===== v6: simpler navigation, dashboard and reading ===== */
+
+/* Sidebar: collapsible groups */
+#app .nav-group-btn{width:100%;border:none;background:none;font:inherit;font-size:13.5px;text-align:left}
+#app .sidebar .nav-group-btn{color:#c9c9d6}
+#app .nav-group-btn .chev{width:14px;height:14px;margin-left:auto;opacity:.65;transition:transform .15s}
+#app .nav-group.open .nav-group-btn .chev{transform:rotate(180deg)}
+#app .sidebar .nav-group.has-active .nav-group-btn{color:#fff}
+#app .nav-sub{display:none;margin:1px 0 6px 17px;padding-left:8px;border-left:1px solid rgba(255,255,255,.12)}
+#app .nav-group.open .nav-sub{display:block}
+#app .nav-sub .nav-item{font-size:13px;padding:7px 10px}
+#app .sidebar-groups{padding-top:12px}
+#app .sidebar-cta{margin-top:auto;padding:14px 12px 10px}
+#app .sidebar-cta+.sidebar-bottom{margin-top:0}
+#app .cta-propose{width:100%;justify-content:center;padding:9px 12px;font-size:13px;box-shadow:0 4px 14px rgba(102,17,215,.35)}
+#app .cta-propose svg{width:14px;height:14px}
+#app .cta-short{display:none}
+
+/* Info pop-ups */
+#app .tip-i{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--border-strong);color:var(--ink-2);font-size:10px;font-weight:700;font-style:normal;font-family:'DM Sans',sans-serif;letter-spacing:0;text-transform:none;cursor:help;vertical-align:middle;margin-left:6px;background:#fff;user-select:none;flex-shrink:0;line-height:1}
+#app .tip-i:hover,#app .tip-i:focus{border-color:var(--accent);color:var(--accent);outline:none}
+#app #tip-pop{position:fixed;z-index:300;max-width:300px;background:#1d1f24;color:#fff;font-size:12.5px;font-weight:400;line-height:1.5;padding:9px 12px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.22);display:none;pointer-events:none}
+#app #tip-pop.open{display:block}
+
+/* Dashboard */
+#app .hello{margin-bottom:18px}
+#app .hello p{color:var(--ink-2)}
+#app .jcard2{align-items:center;padding:14px 16px}
+#app .jadd2{border:1.5px dashed var(--border-strong);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-2);cursor:pointer;font-size:13px;font-weight:600;padding:14px 16px;transition:all .15s}
+#app .jadd2:hover{border-color:var(--accent);color:var(--accent)}
+#app .jadd2 .plus{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:400}
+#app .att2{border-bottom:1px solid var(--border)}
+#app .att2:last-child{border-bottom:none}
+#app .att2-main{display:flex;gap:12px;align-items:center;padding:11px 20px;cursor:pointer}
+#app .att2-main:hover{background:var(--surface)}
+#app .att2 .nm{font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px;line-height:1.35}
+#app .att2 .udot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;display:inline-block}
+#app .att2 .dl{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+#app .att2 .dl .soon{color:var(--red);font-weight:600}
+#app .more-btn{border:1px solid var(--border-strong);background:#fff;border-radius:7px;font:inherit;font-size:12px;font-weight:500;color:var(--ink-2);padding:4px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+#app .more-btn:hover{background:var(--surface);color:var(--ink)}
+#app .att2.open .more-btn{background:var(--surface-2);color:var(--ink)}
+#app .att2-more{padding:2px 20px 14px 106px}
+#app .att2-more .ttl{font-size:13px;font-weight:600;color:var(--ink);margin-top:8px;line-height:1.4}
+#app .att2-more p{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin:4px 0 10px}
+#app .view-all{display:block;width:100%;border:none;border-top:1px solid var(--border);background:#fcfcfd;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);padding:10px 20px;cursor:pointer;text-align:center}
+#app .view-all:hover{background:var(--surface)}
+#app .pipe-chip .jj{display:none}
+
+/* Dashboard: today band — set apart from the content below */
+#app .today{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:22px;padding:22px 24px;border-radius:18px;color:#fff;background:radial-gradient(110% 160% at 100% 0%,rgba(102,17,215,.55) 0%,rgba(102,17,215,0) 58%),#15141d;box-shadow:0 10px 30px rgba(17,17,24,.18)}
+#app .today h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:28px;letter-spacing:-.4px;line-height:1.15;color:#fff;margin:0}
+#app .today .date{font-size:13.5px;color:rgba(255,255,255,.72);margin-top:4px}
+#app .cnts{display:flex;gap:10px;flex-wrap:wrap}
+#app .cnt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:172px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s}
+#app .cnt:hover,#app .cnt:focus-visible{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32);outline:none}
+#app .cnt .n{font-family:'DM Serif Display',serif;font-size:32px;line-height:1}
+#app .cnt .l{font-size:12.5px;font-weight:500;line-height:1.35;color:rgba(255,255,255,.86)}
+#app .cnt.red .n{color:#ff8f85}
+#app .cnt.amber .n{color:#ffc56e}
+#app .cnt.violet .n{color:#c9a8ff}
+#app .cnt.zero .n{color:rgba(255,255,255,.5)}
+#app .cnt .nm-s{display:none}
+
+/* Dashboard: one status card per jurisdiction (the filter itself stays in the top bar) */
+#app .jcard2{flex-direction:column;align-items:stretch;gap:0;padding:14px 16px}
+#app .jcard2 .jtop{display:flex;align-items:center;gap:10px}
+#app .jcard2 .jtop .nm{flex:1;min-width:0}
+#app .jgrid2{grid-template-columns:repeat(var(--jc),minmax(0,1fr)) 180px}
+#app .jcard2 .nm-s,#app .jadd2 .nm-s,#app .jcard2 .jbadge{display:none}
+#app .jcard2 .jst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:11px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink-3)}
+#app .jcard2 .jst span{display:flex;flex-direction:column;gap:1px}
+#app .jcard2 .jst b{font-family:'DM Serif Display',serif;font-weight:400;font-size:21px;line-height:1.05;color:var(--ink)}
+#app .jcard2 .jst .bad,#app .jcard2 .jst .bad b{color:var(--red)}
+#app .jbadge{min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center}
+#app .att2.is-read .nm{font-weight:500;color:var(--ink-2)}
+
+/* Help: on phone it moves into the top bar */
+#app .help-top{display:none;font-weight:700;font-size:15px;color:var(--ink-2)}
+
+/* Preview as a team member */
+#app .preview-pill{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:18px;z-index:250;display:none;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:#15141d;color:#fff;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 24px)}
+#app .preview-pill.on{display:flex}
+#app .preview-pill b{font-weight:600}
+#app .preview-pill button{border:none;border-radius:999px;background:#fff;color:#15141d;font:inherit;font-size:12.5px;font-weight:600;padding:6px 12px;cursor:pointer;white-space:nowrap}
+body.previewing .content{padding-bottom:84px}
+body.previewing .help-fab{display:none}
+body.previewing #toast{bottom:76px}
+#app .m-see{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+#app .see-checks{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+#app .see-checks .check{display:flex;align-items:center;gap:8px}
+
+/* Invitations */
+#app .inv-meta{font-size:12.5px;color:var(--ink-2);margin-top:3px}
+
+/* Team */
+#app .m-role{font-size:12px;color:var(--ink-2);margin-top:2px;display:flex;align-items:center;gap:6px}
+#app .m-stats{display:flex;gap:12px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+#app .m-stats b{color:var(--ink)}
+#app .m-stats .late,#app .m-stats .late b{color:var(--red)}
+#app .badge .fl14{vertical-align:-1px}
+
+/* Official source links */
+#app .src-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:12.5px;color:var(--ink-2)}
+#app .src-link{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:7px;border:1px solid rgba(102,17,215,.28);background:#f5f0fe;color:var(--accent);font-weight:600;font-size:12px;text-decoration:none;white-space:nowrap;line-height:1.5}
+#app .src-link:hover{background:#ebe1fd;text-decoration:none}
+#app .src-link svg{width:11px;height:11px}
+
+/* Plain row of page actions with an info pop-up */
+#app .page-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+
+@media (max-width:1180px) and (min-width:901px){
+  #app .topbar{gap:10px;padding:0 20px}
+}
+@media (max-width:1060px) and (min-width:901px){
+  #app .demo-pill{display:none}
+}
+@media (max-width:1000px) and (min-width:901px){
+  #app .topbar{flex-wrap:wrap;height:auto;padding:8px 20px;row-gap:8px}
+}
+@media (max-width:1180px){
+  #app .jgrid2{grid-template-columns:repeat(var(--jc),minmax(0,1fr)) 112px}
+  #app .jadd2{flex-direction:column;gap:6px}
+  #app .jadd2 .nm-l{display:none}
+  #app .jadd2 .nm-s{display:inline}
+  #app .cnt{width:150px}
+  #app .jcard2 .nm-l{display:none}
+  #app .jcard2 .nm-s{display:inline}
+}
+@media (max-width:900px){
+  #app .nav-group{display:flex;align-items:center}
+  #app .nav-group-btn{width:auto;white-space:nowrap}
+  #app .nav-sub{margin:0;padding:0 0 0 2px;border-left:none}
+  #app .nav-group.open .nav-sub{display:flex;gap:2px}
+  #app .nav-group.open .nav-group-btn{background:#1c1c27}
+  #app .sidebar-groups{padding-top:8px}
+  #app .sidebar-cta{margin-top:0;padding:8px 10px;display:flex;align-items:center}
+  #app .cta-propose{width:auto;padding:7px 12px;box-shadow:none}
+  #app .cta-long{display:none}
+  #app .cta-short{display:inline}
+  #app .today{padding:16px;gap:14px;border-radius:16px}
+  #app .today h1{font-size:23px}
+  #app .cnts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  #app .cnt{width:auto;min-width:0;padding:10px 10px;border-radius:12px}
+  #app .cnt .n{font-size:26px}
+  #app .cnt .l{font-size:12px}
+  #app .cnt .nm-l{display:none}
+  #app .cnt .nm-s{display:inline}
+  #app .cnt .arr{display:none}
+  #app .jgrid{display:flex !important;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px 4px}
+  #app .jgrid::-webkit-scrollbar{display:none}
+  #app .jcard2{flex:0 0 auto;padding:7px 12px;border-radius:999px;box-shadow:none}
+  #app .jcard2 .jtop{gap:7px}
+  #app .jcard2 .fl{width:21px;height:14px}
+  #app .jcard2 .nm{font-size:13px;font-weight:600;white-space:nowrap}
+  #app .jcard2 .avatar,#app .jcard2 .jst,#app .jcard2 .nm-l,#app .jadd2 .nm-l{display:none}
+  #app .jcard2 .nm-s,#app .jadd2 .nm-s{display:inline}
+  #app .jcard2 .jbadge{display:inline-flex}
+  #app .jadd2{flex:0 0 auto;flex-direction:row;padding:7px 13px;border-radius:999px;font-size:13px}
+  #app .jadd2 .plus{width:18px;height:18px;font-size:13px}
+  #app .help-fab{display:none}
+  #app .help-top{display:flex}
+  #app .preview-pill{bottom:12px;font-size:12.5px;gap:8px}
+  #app .preview-pill .pv-sees{display:none}
+  #app .help-panel{left:10px;right:10px;width:auto;max-width:none;bottom:10px;height:min(480px,calc(100vh - 90px))}
+  #app .att2-main{padding:11px 14px;gap:10px}
+  #app .att2-more{padding:2px 14px 14px 14px}
+  #app .member{flex-wrap:wrap;row-gap:8px}
+  #app .member>div:nth-child(2){flex:1 1 calc(100% - 50px)}
+  #app .m-stats{flex-wrap:wrap;white-space:normal;gap:8px;flex-basis:100%;padding-left:42px}
+  #app .m-actions{flex-basis:100%;padding-left:42px}
+  #app .inv{flex-wrap:wrap;row-gap:10px}
+  #app .inv>div:nth-child(2){flex:1 1 calc(100% - 50px)}
+  #app .inv-actions{flex-basis:100%;padding-left:44px}
+}
+
 </style>
 </head>
 <body>
@@ -2136,45 +2313,53 @@ body.dragging iframe{pointer-events:none}
       <div class="sidebar-label">Overview</div>
       <div class="nav-item active" id="nav-dashboard" onclick="go('dashboard')"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v6H2V2zm7 0h5v3H9V2zM2 10h5v4H2v-4zm7-3h5v7H9V7z" opacity=".85"/></svg>Dashboard</div>
       <div class="nav-item" id="nav-alerts" onclick="go('alerts')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2a4 4 0 014 4c0 3 1 4 1 4H3s1-1 1-4a4 4 0 014-4zM6.5 13a1.5 1.5 0 003 0"/></svg>Alerts<span class="nav-badge red" id="badge-alerts"></span></div>
+      <div class="nav-item" id="nav-invitations" onclick="go('invitations')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="1.3"/><path d="M2.6 4.6L8 8.7l5.4-4.1"/></svg>Invitations<span class="nav-badge amber" id="badge-invitations"></span></div>
     </div>
 
     <div class="sidebar-section">
       <div class="sidebar-label">Act</div>
       <div class="nav-item" id="nav-files" onclick="go('files')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.8 4.2c0-.6.5-1 1-1h3.3l1.4 1.6h5.7c.6 0 1 .4 1 1v6.9c0 .6-.4 1-1 1H2.8c-.5 0-1-.4-1-1z"/></svg>Monitoring<span class="nav-badge" id="badge-files"></span></div>
-      <div class="nav-item" id="nav-positions" onclick="go('positions')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 13.5V3.2c0-.4.3-.7.7-.7h9.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7H5.5z"/><path d="M5.5 5.8h5M5.5 8h3"/></svg>Positions &amp; Initiatives<span class="nav-badge amber" id="badge-positions"></span></div>
+      <div class="nav-item" id="nav-positions" onclick="go('positions')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 13.5V3.2c0-.4.3-.7.7-.7h9.6c.4 0 .7.3.7.7v6.6c0 .4-.3.7-.7.7H5.5z"/><path d="M5.5 5.8h5M5.5 8h3"/></svg>Positions &amp; Initiatives</div>
       <div class="nav-item" id="nav-compliance" onclick="go('compliance')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.8l5 2v4c0 3.2-2.2 5.3-5 6.4-2.8-1.1-5-3.2-5-6.4v-4z"/><path d="M5.7 8.2l1.6 1.6 3-3.2"/></svg>Compliance<span class="nav-badge red" id="badge-compliance"></span></div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-label">Knowledge</div>
-      <div class="nav-item" id="nav-legal" onclick="go('legal')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2.5h7l3 3v8H3z"/><path d="M10 2.5v3h3M5.5 8h5M5.5 10.5h5"/></svg>Legal Base</div>
-      <div class="nav-item" id="nav-assistant" onclick="go('assistant')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/><path d="M6 7h.01M8 7h.01M10 7h.01" stroke-width="2" stroke-linecap="round"/></svg>Legal Assistant</div>
-      <div class="nav-item" id="nav-learning" onclick="go('learning')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 6L8 3l6.5 3L8 9z"/><path d="M4 7.3v3.4c1 .9 2.5 1.4 4 1.4s3-.5 4-1.4V7.3"/></svg>Learning Hub</div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-label">Connect</div>
-      <div class="nav-item" id="nav-community" onclick="go('community')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="5.5" r="2.2"/><circle cx="11" cy="6.2" r="1.8"/><path d="M1.5 13c0-2.3 1.8-4 4-4s4 1.7 4 4M10 9.3c2 0 4.5 1.2 4.5 3.7"/></svg>Community</div>
-      <div class="nav-item" id="nav-experts" onclick="go('experts')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9V7.5a5 5 0 0110 0V9"/><rect x="2" y="9" width="3" height="4" rx="1"/><rect x="11" y="9" width="3" height="4" rx="1"/></svg>Expert Support</div>
-    </div>
-
-    <div class="sidebar-section">
-      <div class="sidebar-label">Account</div>
       <div class="nav-item" id="nav-team" onclick="go('team')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2.5 14c0-2.5 2.5-4 5.5-4s5.5 1.5 5.5 4"/></svg>Team</div>
-      <div class="nav-item" id="nav-settings" onclick="go('settings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></svg>Settings</div>
-      <div class="nav-item" id="nav-support" onclick="go('support')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><path d="M6.3 6.3a1.8 1.8 0 113 1.4c-.7.4-1.3.9-1.3 1.7M8 11.3h.01" stroke-linecap="round"/></svg>Help &amp; Support</div>
-      <div class="nav-item" id="nav-partners" onclick="go('partners')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="6.5" width="11" height="7" rx="1"/><path d="M2 6.5h12M8 6.5v7M8 6.5S6.6 3 4.9 3.7 5.5 6.5 8 6.5zm0 0s1.4-3.5 3.1-2.8S10.5 6.5 8 6.5z"/></svg>Refer &amp; partner</div>
+    </div>
+
+    <div class="sidebar-section sidebar-groups">
+      <div class="nav-group" id="grp-knowledge">
+        <button type="button" class="nav-item nav-group-btn" onclick="toggleGroup('knowledge')" aria-expanded="false" aria-controls="sub-knowledge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3.2h3.8c.9 0 1.7.7 1.7 1.6v8.4c0-.7-.6-1.2-1.3-1.2H2.5z"/><path d="M13.5 3.2H9.7c-.9 0-1.7.7-1.7 1.6v8.4c0-.7.6-1.2 1.3-1.2h4.2z"/></svg>Knowledge<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 6.5l3.5 3.5 3.5-3.5"/></svg></button>
+        <div class="nav-sub" id="sub-knowledge">
+          <div class="nav-item" id="nav-legal" onclick="go('legal')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2.5h7l3 3v8H3z"/><path d="M10 2.5v3h3M5.5 8h5M5.5 10.5h5"/></svg>Legal Base</div>
+          <div class="nav-item" id="nav-assistant" onclick="go('assistant')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/><path d="M6 7h.01M8 7h.01M10 7h.01" stroke-width="2" stroke-linecap="round"/></svg>Legal Assistant</div>
+          <div class="nav-item" id="nav-learning" onclick="go('learning')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 6L8 3l6.5 3L8 9z"/><path d="M4 7.3v3.4c1 .9 2.5 1.4 4 1.4s3-.5 4-1.4V7.3"/></svg>Learning Hub</div>
+        </div>
+      </div>
+      <div class="nav-group" id="grp-connect">
+        <button type="button" class="nav-item nav-group-btn" onclick="toggleGroup('connect')" aria-expanded="false" aria-controls="sub-connect"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5h8v5.2H5.6L3.2 10.6V8.7H2z"/><path d="M10.6 6H14v5.2h-1.2v1.9l-2.4-1.9H7.4V9.6"/></svg>Connect<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 6.5l3.5 3.5 3.5-3.5"/></svg></button>
+        <div class="nav-sub" id="sub-connect">
+          <div class="nav-item" id="nav-community" onclick="go('community')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="5.5" r="2.2"/><circle cx="11" cy="6.2" r="1.8"/><path d="M1.5 13c0-2.3 1.8-4 4-4s4 1.7 4 4M10 9.3c2 0 4.5 1.2 4.5 3.7"/></svg>Community</div>
+          <div class="nav-item" id="nav-experts" onclick="go('experts')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9V7.5a5 5 0 0110 0V9"/><rect x="2" y="9" width="3" height="4" rx="1"/><rect x="11" y="9" width="3" height="4" rx="1"/></svg>Expert Support</div>
+        </div>
+      </div>
+      <div class="nav-group" id="grp-account">
+        <button type="button" class="nav-item nav-group-btn" onclick="toggleGroup('account')" aria-expanded="false" aria-controls="sub-account"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="6.6" r="2"/><path d="M4.4 12.3c.9-1.3 2.1-2 3.6-2s2.7.7 3.6 2"/></svg>Account<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 6.5l3.5 3.5 3.5-3.5"/></svg></button>
+        <div class="nav-sub" id="sub-account">
+          <div class="nav-item" id="nav-settings" onclick="go('settings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></svg>Settings</div>
+          <div class="nav-item" id="nav-support" onclick="go('support')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.2"/><path d="M6.3 6.3a1.8 1.8 0 113 1.4c-.7.4-1.3.9-1.3 1.7M8 11.3h.01" stroke-linecap="round"/></svg>Help &amp; Support</div>
+          <div class="nav-item" id="nav-partners" onclick="go('partners')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="6.5" width="11" height="7" rx="1"/><path d="M2 6.5h12M8 6.5v7M8 6.5S6.6 3 4.9 3.7 5.5 6.5 8 6.5zm0 0s1.4-3.5 3.1-2.8S10.5 6.5 8 6.5z"/></svg>Refer &amp; partner</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-cta">
+      <button type="button" class="btn btn-primary cta-propose" onclick="newInitiative()"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg><span class="cta-long">Propose policy initiative</span><span class="cta-short">Propose initiative</span></button>
     </div>
 
     <div class="sidebar-bottom">
       <div class="menu" id="user-menu">
         <div class="menu-item" onclick="closeMenus();openProfile()">My profile</div>
-        <div class="menu-item" onclick="closeMenus();newInitiative()">+ Propose policy initiative</div>
         <div class="menu-item" onclick="closeMenus();go('settings','profile')">Company profile</div>
         <div class="menu-item" onclick="closeMenus();go('settings','plan')">Plan &amp; billing</div>
-        <div class="menu-item" onclick="closeMenus();go('support')">Help &amp; Support</div>
         <div class="menu-sep"></div>
-        <div class="menu-item" onclick="closeMenus();go('partners')">Refer &amp; partner</div>
         <div class="menu-item" onclick="closeMenus();location.hash=''">Sign out</div>
       </div>
       <div class="user-pill" onclick="toggleMenu('user-menu',event)">
@@ -2213,12 +2398,14 @@ body.dragging iframe{pointer-events:none}
         </div>
         <div class="menu" id="notif-menu"></div>
       </div>
+      <div class="icon-btn help-top" onclick="toggleHelp()" title="Help & Support" role="button" aria-label="Help and support">?</div>
       <span class="demo-pill" title="All companies, people and figures in this prototype are illustrative">Demo data</span>
     </div>
 
     <div class="content">
       <div class="view active" id="view-dashboard"></div>
       <div class="view" id="view-alerts"></div>
+      <div class="view" id="view-invitations"></div>
       <div class="view" id="view-files"></div>
       <div class="view" id="view-positions"></div>
       <div class="view" id="view-compliance"></div>
@@ -2259,8 +2446,9 @@ body.dragging iframe{pointer-events:none}
 </div>
 
 <button class="help-fab" id="help-fab" onclick="toggleHelp()" title="Help & Support">?</button>
+<div class="preview-pill" id="preview-pill" role="status"><span id="preview-txt"></span><button type="button" onclick="endPreview()">Exit preview</button></div>
 <div class="help-panel" id="help-panel">
-  <div class="panel-header" style="padding:12px 16px"><div><div class="panel-title">Orlex support</div><div class="panel-sub">Bot answers instantly · a person replies within 4 working hours</div></div><button class="modal-x" onclick="toggleHelp()">×</button></div>
+  <div class="panel-header" style="padding:12px 16px"><div class="panel-title">Orlex support<span class="tip-i" tabindex="0" role="button" aria-label="More information" data-tip="The bot answers instantly. A person replies within 4 working hours.">i</span></div><button class="modal-x" onclick="toggleHelp()">×</button></div>
   <div class="chat-log" id="bot-log" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px"></div>
   <div class="sugg" id="bot-sugg" style="padding:8px 12px 0"></div>
   <div class="chat-in"><input class="input" id="bot-q" placeholder="Type your question…" onkeydown="if(event.key==='Enter')botSend()"><button class="btn btn-primary" onclick="botSend()">Send</button></div>
@@ -3244,7 +3432,9 @@ function scopePill(s){ return s ? `<span class="sc ${s==='Horizontal'?'sc-h':'sc
 function relTag(r){ const x=REL[r]; return x?`<span class="rel"><i style="background:${x.c}"></i>${x.l}</span>`:''; }
 function impTags(l){ return (l.impact||[]).map(t=>`<span class="imp">${{'Financial impact':'€','Daily operations':'⚙','Opportunity':'↗','Deadline':'⏱'}[t]||''} ${t}</span>`).join(''); }
 function T(l){ return (S.lang==='mk' && l.titleMk) ? l.titleMk : l.title; }
-function inJur(x){ return S.jur==='all' || x.j===S.jur || (Array.isArray(x.j) && x.j.includes(S.jur)); }
+S.scope = null; S.as = null;
+function inScope(j){ return !S.scope || S.scope.includes(j); }
+function inJur(x){ const js = Array.isArray(x.j) ? x.j : [x.j]; if(S.scope && !js.some(j=>S.scope.includes(j))) return false; return S.jur==='all' || js.includes(S.jur); }
 function av(k, cls){ const p=PEOPLE[k]; return `<div class="avatar ${cls||'sm'} ${p.av}" title="${p.name}">${p.ini}</div>`; }
 function ownerBtn(l){ return `<button class="owner-btn" onclick="event.stopPropagation();assignModal('${l.id}')" title="Owner — click to change">${av(l.owner)}<span>Owner: <b>${PEOPLE[l.owner].name}</b></span><span class="chg">Change</span></button>`; }
 function dueHtml(l){ if(!l.deadline) return ''; const n=days(l.deadline); return `<span class="date-mono ${n>=0&&n<=14?'due-soon':''}">${l.deadlineLabel} · ${fmtShort(l.deadline)}</span>`; }
@@ -3257,7 +3447,7 @@ function collabFor(lawId){ return COLLAB.find(c=>c.law===lawId && c.you!=='open'
 function verifyBadge(l){ const v=l.verify||{by:'ai'}; return v.by==='human' ? `<span class="vb vb-h" title="Reviewed by an Orlex legal expert">✓ Human-verified · ${v.who} · ${v.date}</span>` : `<span class="vb vb-ai" title="Automatically cross-checked against the official text">✓ AI-verified · checked against the official text</span>`; }
 
 /* ================= NAVIGATION WITH HISTORY ================= */
-const TITLES = { dashboard:'Dashboard', alerts:'Alerts', files:'Monitoring', positions:'Positions & Initiatives', compliance:'Compliance', legal:'Legal Base', assistant:'Legal Assistant', learning:'Learning Hub', community:'Community', experts:'Expert Support', team:'Team', settings:'Settings', partners:'Refer & partner', support:'Help & Support' };
+const TITLES = { dashboard:'Dashboard', alerts:'Alerts', invitations:'Invitations', files:'Monitoring', positions:'Positions & Initiatives', compliance:'Compliance', legal:'Legal Base', assistant:'Legal Assistant', learning:'Learning Hub', community:'Community', experts:'Expert Support', team:'Team', settings:'Settings', partners:'Refer & partner', support:'Help & Support' };
 const RENDER = {};
 const HIST = [];
 function viewerOpen(){ return document.getElementById('viewer').classList.contains('open'); }
@@ -3292,6 +3482,7 @@ function showView(view){
   document.getElementById('view-'+view).classList.add('active');
   document.querySelectorAll('.sidebar .nav-item').forEach(n=>n.classList.remove('active'));
   const nav=document.getElementById('nav-'+view); if(nav) nav.classList.add('active');
+  syncGroups(view);
   document.getElementById('page-title').textContent = TITLES[view];
   setCrumb();
   RENDER[view]();
@@ -3301,11 +3492,16 @@ function showView(view){
 function setCrumb(){ document.getElementById('crumb').textContent = 'Solvane · ' + (S.jur==='all' ? 'All jurisdictions' : JUR[S.jur].name); }
 function rerender(){ RENDER[S.view](); updateBadges(); }
 function setJur(j, silent){
+  if(S.scope){ if(S.scope.length===1) j = S.scope[0]; else if(j!=='all' && !S.scope.includes(j)) return; }
   S.jur = j;
-  document.querySelectorAll('#jur-seg .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.j===j));
+  syncJurSeg();
   setCrumb();
   if(!silent){ rerender(); toast(j==='all' ? 'Showing all jurisdictions' : 'Showing '+JUR[j].name+' only'); }
 }
+function syncJurSeg(){ const seg=document.getElementById('jur-seg'); if(seg) seg.style.display = (S.scope && S.scope.length<2) ? 'none' : ''; document.querySelectorAll('#jur-seg .seg-btn').forEach(b=>{ const j=b.dataset.j; const show = j==='all' ? !(S.scope && S.scope.length<2) : inScope(j); b.style.display = show ? '' : 'none'; b.classList.toggle('active', j===S.jur); }); }
+function updatePreviewPill(){ const el=document.getElementById('preview-pill'); if(!el) return; el.classList.toggle('on', !!S.as); document.body.classList.toggle('previewing', !!S.as); if(S.as){ const p=PEOPLE[S.as]; document.getElementById('preview-txt').innerHTML = `Previewing as <b>${esc(p.name)}</b><span class="pv-sees"> · sees ${S.scope.map(j=>JUR[j].name).join(', ')}</span>`; } }
+function startPreview(k){ const p=PEOPLE[k]; S.as=k; S.scope=(p.see && p.see.length ? p.see : ['MK','AZ','EU']).slice(); S.jur = S.scope.length===1 ? S.scope[0] : 'all'; syncJurSeg(); setCrumb(); updatePreviewPill(); go('dashboard'); }
+function endPreview(){ S.as=null; S.scope=null; S.jur='all'; syncJurSeg(); setCrumb(); updatePreviewPill(); go('team'); toast('Back to your own view'); }
 function setLang(l){
   S.lang = l;
   document.querySelectorAll('#lang-seg .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.l===l));
@@ -3313,6 +3509,56 @@ function setLang(l){
   toast(l==='mk' ? 'Preferred language: Macedonian' : 'Preferred language: English');
 }
 function searchFromTop(q){ go('legal', { tab:'laws', q:q, kind:'all', scope:'all', status:'all' }); }
+
+
+/* ================= SIDEBAR GROUPS ================= */
+const NAV_GROUP = { legal:'knowledge', assistant:'knowledge', learning:'knowledge', community:'connect', experts:'connect', settings:'account', support:'account', partners:'account' };
+function setGroup(g, open){ const el=document.getElementById('grp-'+g); if(!el) return; el.classList.toggle('open', open); const b=el.querySelector('.nav-group-btn'); if(b) b.setAttribute('aria-expanded', open?'true':'false'); }
+function toggleGroup(g){ const el=document.getElementById('grp-'+g); if(!el) return; const open=!el.classList.contains('open'); if(window.innerWidth<=900) Object.keys({knowledge:1,connect:1,account:1}).forEach(k=>{ if(k!==g) setGroup(k,false); }); setGroup(g, open); }
+function syncGroups(view){ const g=NAV_GROUP[view]; document.querySelectorAll('.nav-group').forEach(el=>el.classList.toggle('has-active', !!g && el.id==='grp-'+g)); ['knowledge','connect','account'].forEach(k=>setGroup(k, k===g)); }
+
+/* ================= INFO POP-UPS ================= */
+function tip(text){ return `<span class="tip-i" tabindex="0" role="button" aria-label="More information" data-tip="${esc(text)}">i</span>`; }
+(function(){
+  const host = document.getElementById('app') || document.body;
+  const pop = document.createElement('div'); pop.id='tip-pop'; pop.setAttribute('role','tooltip'); host.appendChild(pop);
+  let cur=null, shownAt=0;
+  function place(el){ const r=el.getBoundingClientRect(); if(r.bottom<0 || r.top>window.innerHeight){ hide(); return; } const w=pop.offsetWidth, h=pop.offsetHeight;
+    let x=r.left+r.width/2-w/2; x=Math.max(12, Math.min(x, window.innerWidth-w-12));
+    let y=r.bottom+8; if(y+h>window.innerHeight-12) y=Math.max(12, r.top-h-8);
+    pop.style.left=x+'px'; pop.style.top=y+'px'; }
+  function show(el){ cur=el; shownAt=Date.now(); pop.textContent=el.getAttribute('data-tip'); pop.style.maxWidth=Math.min(300, window.innerWidth-24)+'px'; pop.classList.add('open'); place(el); }
+  function hide(){ cur=null; pop.classList.remove('open'); }
+  document.addEventListener('pointerover', e=>{ if(e.pointerType!=='mouse') return; const t=e.target.closest && e.target.closest('.tip-i'); if(t){ if(t!==cur) show(t); } else if(cur) hide(); });
+  document.addEventListener('click', e=>{ const t=e.target.closest && e.target.closest('.tip-i'); if(t){ e.stopPropagation(); e.preventDefault(); if(t===cur && Date.now()-shownAt>450) hide(); else show(t); } else if(cur) hide(); }, true);
+  document.addEventListener('focusin', e=>{ const t=e.target.closest && e.target.closest('.tip-i'); if(t) show(t); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') hide(); });
+  window.addEventListener('scroll', ()=>{ if(cur) place(cur); }, true); window.addEventListener('resize', hide);
+})();
+
+/* ================= OFFICIAL SOURCES ================= */
+/* In the prototype the laws are sample data, so links open the official portal; in production they open the exact act. */
+const SRC_EXACT = {
+  'eu-cra': ['Open on EUR-Lex', 'https://eur-lex.europa.eu/eli/reg/2024/2847/oj'],
+  'az-wage': ['Open on azleg.gov', 'https://azleg.gov/ars/23/00363.htm']
+};
+function srcLinks(l){
+  if(SRC_EXACT[l.id]) return [SRC_EXACT[l.id]];
+  const s = (l.source||'') + ' ' + (l.ref||'');
+  if(/ENER/.test(s)) return [['Open on ENER', 'https://ener.gov.mk']];
+  if(/Official Gazette of RNM|Official Gazette —|Official Gazette No/.test(s)) return [['Open in the Official Gazette', 'https://www.slvesnik.com.mk']];
+  if(/Assembly of RNM/.test(s)) return [['Open on sobranie.mk', 'https://www.sobranie.mk']];
+  if(/Employment Service Agency/.test(s)) return [['Open on av.gov.mk', 'https://av.gov.mk']];
+  if(/Ministry of Environment and Physical Planning/.test(s)) return [['Open on moepp.gov.mk', 'https://www.moepp.gov.mk']];
+  if(/Arizona Administrative Register/.test(s)) return [['Open in the Arizona Administrative Register', 'https://azsos.gov/rules/arizona-administrative-register/notices']];
+  if(/Arizona Commerce Authority/.test(s)) return [['Open on azcommerce.com', 'https://www.azcommerce.com']];
+  if(/Official Journal of the EU/.test(s)) return [['Open on EUR-Lex', 'https://eur-lex.europa.eu']];
+  if(/Have Your Say/.test(s)) return [['Open on Have Your Say', 'https://have-your-say.ec.europa.eu/index_en']];
+  if(/Funding & Tenders/.test(s)) return [['Open on the Funding & Tenders portal', 'https://ec.europa.eu/info/funding-tenders/opportunities/portal/']];
+  return [];
+}
+const EXT_ICON = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 2.5h-2v7h7v-2M7 2.5h2.5V5M9.5 2.5L5.5 6.5"/></svg>';
+function srcLinkHtml(l){ return srcLinks(l).map(x=>`<a class="src-link" href="${x[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Opens the official source in a new tab">${esc(x[0])} ${EXT_ICON}</a>`).join(''); }
 
 /* ================= TOAST / MENUS / MODAL ================= */
 let toastTimer;
@@ -3345,7 +3591,7 @@ function updateBadges(){
   set('badge-alerts', unread);
   document.getElementById('notif-dot').style.display = unread?'':'none';
   set('badge-files', FILES.filter(f=>f.status==='open' && inJur(byId(f.law))).length);
-  set('badge-positions', COLLAB.filter(c=>c.you==='invited' && inJur(c)).length);
+  set('badge-invitations', COLLAB.filter(c=>c.you==='invited' && inJur(c)).length);
   set('badge-compliance', Object.entries(PLANS).filter(([id])=>inJur(byId(id))).flatMap(([,s])=>s).filter(s=>s.s==='late').length);
 }
 
@@ -3409,9 +3655,9 @@ function renderViewer(){
   document.getElementById('v-top').innerHTML = `
     <div class="v-back" onclick="goBack()">← Back</div>
     <div class="v-titles">
-      <div class="row" style="gap:8px;margin-bottom:3px">${jurTag(l.j,true)}${typePill(l.type)}<span class="badge b-gray">${l.kind}</span>${scopePill(l.scope)}<span class="xs muted">${l.area}</span></div>
+      <div class="row" style="gap:8px;margin-bottom:3px">${jurTag(l.j,true)}${typePill(l.type)}<span class="badge b-gray">${l.kind}</span>${scopePill(l.scope)}</div>
       <div class="v-title">${T(l)}</div>
-      <div class="v-sub">${l.source}${l.ref?' · '+l.ref:''}</div>
+      <div class="src-row"><span>${l.source}${l.ref?' · '+l.ref:''}</span>${srcLinkHtml(l)}</div>
     </div>
     <div class="row">
       ${c && l.type!=='base' ? `<button class="btn btn-sm ${S.level[c[0]]==='imm'?'btn-primary':''}" onclick="toggleImm('${c[0]}')" title="Alert level for this law">${S.level[c[0]]==='imm'?'🔔 Immediate alerts':'🔕 Weekly digest'}</button>` : ''}
@@ -3479,7 +3725,7 @@ function renderDoc(l){
   const el = document.getElementById('v-right');
   const useMk = S.lang==='mk' && l.j==='MK';
   if(l.type==='call'){
-    el.innerHTML = `<div class="v-toolbar"><b class="small">${l.kind} — full text</b><span class="small muted">${l.source} · ${l.ref}</span><span style="flex:1"></span><button class="btn btn-sm" onclick="toast('Opening the original on the publisher’s website')">Open original ↗</button></div>
+    el.innerHTML = `<div class="v-toolbar"><b class="small">${l.kind} — full text</b></div>
     <div class="v-doc"><div class="law-head"><div class="lh1">${l.source}</div><div class="lh2">${T(l)}</div><div class="lh3">${l.ref} · ${l.deadlineLabel}: ${fmt(l.deadline)}</div></div>
     ${l.call.map(c=>`<div class="call-sec"><h5>${c[0]}</h5><p>${c[1]}</p></div>`).join('')}</div>`;
     return;
@@ -3584,88 +3830,126 @@ function laneCol(l){
   if(l.j==='AZ') return /Proposed|Docket/.test(s)?0:/Comment/.test(s)?1:/GRRC/.test(s)?2:/Final/.test(s)?3:4;
   return /Commission/.test(s)?0:/Feedback|Parliament/.test(s)?1:/Adoption/.test(s)?2:/Official Journal/.test(s)?3:4;
 }
-function jurList(){ return S.jur==='all' ? ['MK','AZ','EU'] : [S.jur]; }
+function jurList(){ return S.jur==='all' ? ['MK','AZ','EU'].filter(inScope) : [S.jur]; }
 const EV_LABEL = {deadline:'Deadline',report:'Reminder',submit:'Joint file',sched:'Schedule',consult:'Consultation',call:'Call'};
-function joinFile(id){ const c=COLLAB.find(x=>x.id===id); c.you='joined'; c.participants++; toast('You joined “'+c.title+'”'); updateBadges(); if(S.view==='positions'||S.view==='dashboard') rerender(); }
+function joinFile(id){ const c=COLLAB.find(x=>x.id===id); c.you='joined'; c.participants++; toast('You joined “'+c.title+'”'); updateBadges(); if(['positions','dashboard','invitations'].includes(S.view)) rerender(); }
 function declineFile(id){ const c=COLLAB.find(x=>x.id===id); openModal({ sm:true, title:'Decline the invitation?', sub:c.title, body:`<p class="small" style="color:var(--ink-2)">You will not be joined automatically. ${c.openedBy} will see that Solvane declined — not the reason.</p><div class="field mt12"><label>Reason (only visible to Orlex)</label><select class="select" style="width:100%"><option>Not relevant for us</option><option>We will comment individually</option><option>No capacity at the moment</option></select></div>`, foot:[{label:'Cancel',fn:closeModal},{label:'Decline',cls:'btn-danger',fn:()=>{ c.you='declined'; closeModal(); updateBadges(); rerender(); toast('Invitation declined'); }}] }); }
 
+/* Short names: the area and the act, without the detail (detail stays one click away) */
+const SHORT = {
+  'mk-env':['Law on Environment','Закон за животната средина'],
+  'mk-labour':['Law on Labour Relations','Закон за работните односи'],
+  'mk-einv':['Law on Electronic Invoicing','Закон за електронско фактурирање'],
+  'mk-waste':['Rulebook on the waste management report','Правилник за годишниот извештај за отпад'],
+  'mk-profit':['Law on Profit Tax','Закон за данокот на добивка'],
+  'mk-energy':['Rulebook on energy audits','Правилник за енергетски контроли'],
+  'mk-inova':['Call — green investment co-financing','Повик — кофинансирање зелени инвестиции'],
+  'mk-wg':['Working group — Law on Waste Management','Работна група — Закон за управување со отпад'],
+  'mk-esa':['Call — employment subsidies','Повик — субвенционирање вработувања'],
+  'az-adeq':['ADEQ rule — air permit fees','ADEQ правило — такси за дозволи за воздух'],
+  'az-heat':['ADOSH rule — heat illness prevention','ADOSH правило — превенција од топлотни болести'],
+  'az-aca':['ACA grant — workforce training','ACA грант — обука на работници'],
+  'eu-cra':['Cyber Resilience Act','Акт за сајбер отпорност'],
+  'eu-espr':['Ecodesign — solar inverters','Екодизајн — соларни инвертори'],
+  'eu-horizon':['Horizon Europe — PV manufacturing call','Хоризонт Европа — повик за фотоволтаици']
+};
+function shortName(l){ const x=SHORT[l.id]; return x ? (S.lang==='mk' && x[1] ? x[1] : x[0]) : T(l).split(' — ')[0]; }
+function initials(name){ return name.split(' ').map(w=>w[0]).join('').slice(0,2); }
+S.attOpen = null; S.attAll = false; S.upAll = false; S.alertOpen = null;
+const SEE_DEFAULT = { ET:['MK','AZ','EU'], NS:['MK','AZ','EU'], DR:['AZ'], SK:['AZ'], JC:['AZ'], MP:['MK'], IS:['MK'], GI:['MK'], AN:['MK','EU'] };
+Object.keys(PEOPLE).forEach(k=>{ if(!PEOPLE[k].see) PEOPLE[k].see = (SEE_DEFAULT[k] || [PEOPLE[k].j]).slice(); });
+
+/* One compact row per law: the act and its deadline; everything else behind “More” */
+function lawRow(l, st, rer, full){
+  const u=!S.read.has(l.id), n=days(l.deadline), open=S[st]===l.id, d=l.deadline;
+  const readBtn = `<button class="btn btn-sm" onclick="${u?`S.read.add('${l.id}')`:`S.read.delete('${l.id}')`};S.${st}=null;${rer};updateBadges()">${u?'Mark as read':'Mark as unread'}</button>`;
+  const esc_ = full && l.escalate ? (S.escalated[l.id] ? `<span class="badge b-gray">Escalated on ${S.escalated[l.id]}</span>` : `<button class="btn btn-sm" onclick="escalateModal('${l.id}')">Escalate…</button>`) : '';
+  return `<div class="att2 ${open?'open':''} ${u?'':'is-read'}">
+    <div class="att2-main" onclick="openLaw('${l.id}')">
+      <div class="up-date"><b>${+d.slice(8)}</b><span>${MONTHS[+d.slice(5,7)-1]}</span></div>${flag(l.j)}
+      <div style="flex:1;min-width:0"><div class="nm">${u?'<i class="udot" title="Unread"></i>':''}${shortName(l)}</div>
+        <div class="dl">${l.deadlineLabel} · <span class="${n>=0&&n<=14?'soon':''}">${inDays(d)}</span></div></div>
+      <button type="button" class="more-btn" aria-expanded="${open}" onclick="event.stopPropagation();S.${st}=${open?'null':`'${l.id}'`};${rer}">${open?'Less':'More'}</button>
+    </div>
+    ${open?`<div class="att2-more">
+      <div class="row wrap" style="gap:6px">${typePill(l.type)}${scopePill(l.scope)}${newBadge(l)}</div>
+      <div class="ttl">${T(l)}</div>
+      <p>${full ? l.overview : l.overview.split('. ')[0]+'.'}</p>
+      ${full?`<div class="row wrap mb12" style="gap:6px">${impTags(l)}</div>`:''}
+      <div class="row wrap" style="gap:8px" onclick="event.stopPropagation()"><button class="btn btn-sm btn-primary" onclick="openLaw('${l.id}')">Open summary &amp; text</button>${srcLinkHtml(l)}${full?ownerBtn(l):''}${esc_}${(full||u)?readBtn:''}</div>
+    </div>`:''}
+  </div>`;
+}
+
+const JSHORT = { MK:['N. Macedonia','С. Македонија'], AZ:['Arizona','Аризона'], EU:['EU','ЕУ'] };
 RENDER.dashboard = function(){
   const js = jurList();
   const imm = LAWS.filter(l=>l.priority==='immediate' && inJur(l)).sort((a,b)=>(S.read.has(a.id)-S.read.has(b.id))||(days(a.deadline)-days(b.deadline)));
   const unread = imm.filter(l=>!S.read.has(l.id)).length;
   const inv = COLLAB.filter(c=>c.you==='invited' && inJur(c));
-  const upcoming = EVENTS.filter(e=>inJur(byId(e.law)) && days(e.d)>=-7 && days(e.d)<=40).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,8);
-  const jcards = js.map(j=>`<div class="jcard2 ${S.jur===j?'on':''}" onclick="setJur(S.jur==='${j}'?'all':'${j}')" title="${S.jur===j?'Show all jurisdictions':'Show only '+JUR[j].name}">
-      <svg class="fl"><use href="#flag-${j}"/></svg>
-      <div style="flex:1;min-width:0"><div class="nm">${S.lang==='mk'?JUR[j].nameMk:JUR[j].name}</div><div class="sub">${JUR[j].entity}<br>${JUR[j].site}</div>
-      <div class="row mt8" style="gap:6px">${av(JUR[j].owner)}<span class="xs muted">${PEOPLE[JUR[j].owner].name} · compliance owner</span></div></div></div>`).join('');
-  const lanes = js.map(j=>{ const items=LAWS.filter(l=>l.type!=='call' && l.j===j); return `<div class="lane"><div class="lane-h">${flag(j,28)}<span>${JUR[j].name}</span><span class="xs muted" style="font-weight:400">${j==='MK'?'Laws and bylaws':j==='AZ'?'Agency rules':'Regulations and acts'}</span></div>
-      ${LANES[j].map((c,i)=>{ const it=items.filter(l=>laneCol(l)===i); return `<div class="lane-col"><h6>${c}</h6>${it.map(l=>`<div class="pipe-chip ${l.type==='official'?'official':''}" onclick="openLaw('${l.id}')"><span class="jj">${l.kind} · ${l.scope==='Horizontal'?'Horizontal':'Sector-specific'}</span>${T(l).split(' — ')[0]}</div>`).join('')}</div>`; }).join('')}</div>`; }).join('');
-  const team = Object.keys(PEOPLE).filter(k=>!PEOPLE[k].mgmt && (S.jur==='all' || PEOPLE[k].j===(S.jur==='AZ'?'AZ':'MK')));
+  const upcoming = EVENTS.filter(e=>inJur(byId(e.law)) && days(e.d)>=0 && days(e.d)<=40).sort((a,b)=>a.d.localeCompare(b.d));
+  const who = S.as ? PEOPLE[S.as].name.split(' ')[0] : 'Elena';
+  const cnt = (n, label, short, cls, fn) => `<button type="button" class="cnt ${cls} ${n?'':'zero'}" onclick="${fn}"><span class="n">${n}</span><span class="l"><span class="nm-l">${label}</span><span class="nm-s">${short}</span><span class="arr" aria-hidden="true">&nbsp;→</span></span></button>`;
+  const single = S.scope && S.scope.length===1;
+  const jstat = j => {
+    const u = LAWS.filter(l=>l.priority==='immediate' && l.j===j && !S.read.has(l.id)).length;
+    const c = EVENTS.filter(e=>{ const l=byId(e.law); return l && l.j===j && days(e.d)>=0 && days(e.d)<=40; }).length;
+    const o = Object.entries(PLANS).filter(([id])=>{ const l=byId(id); return l && l.j===j; }).reduce((n,[,st])=>n+st.filter(x=>x.s==='late').length, 0);
+    return {u,c,o}; };
+  const jcards = js.map(j=>{ const st=jstat(j); return `<div class="jcard2 ${S.jur===j&&!single?'on':''}" ${single?'':`onclick="setJur(S.jur==='${j}'?'all':'${j}')"`} title="${single?JUR[j].name:(S.jur===j?'Show all jurisdictions':'Focus on '+JUR[j].name)} · compliance owner: ${PEOPLE[JUR[j].owner].name}">
+      <div class="jtop"><svg class="fl"><use href="#flag-${j}"/></svg><div class="nm"><span class="nm-l">${S.lang==='mk'?JUR[j].nameMk:JUR[j].name}</span><span class="nm-s">${JSHORT[j][S.lang==='mk'?1:0]}</span></div>${st.u?`<span class="jbadge" title="${st.u} unread immediate alert${st.u===1?'':'s'}">${st.u}</span>`:''}${av(JUR[j].owner)}</div>
+      <div class="jst"><span class="${st.u?'bad':''}"><b>${st.u}</b>unread</span><span><b>${st.c}</b>coming up</span><span class="${st.o?'bad':''}"><b>${st.o}</b>overdue</span></div></div>`; }).join('');
+  const shown = S.attAll ? imm : imm.slice(0,3);
+  const lanes = js.map(j=>{ const items=LAWS.filter(l=>l.type!=='call' && l.j===j); return `<div class="lane"><div class="lane-h">${flag(j,28)}<span>${JUR[j].name}</span></div>
+      ${LANES[j].map((c,i)=>{ const it=items.filter(l=>laneCol(l)===i); return `<div class="lane-col"><h6>${c}</h6>${it.map(l=>`<div class="pipe-chip ${l.type==='official'?'official':''}" onclick="openLaw('${l.id}')" title="${l.kind} · ${l.scope==='Horizontal'?'Horizontal':'Sector-specific'}">${T(l).split(' — ')[0]}</div>`).join('')}</div>`; }).join('')}</div>`; }).join('');
   document.getElementById('view-dashboard').innerHTML = `
-    <div class="hello">
-      <div><h1>Good morning, Elena</h1><p>Sunday, 8 November 2026 · ${unread} unread immediate alert${unread===1?'':'s'}${inv.length?` · ${inv.length} invitation${inv.length===1?'':'s'} to join`:''}</p></div>
-      <button class="btn btn-primary" onclick="newInitiative()">+ Propose policy initiative</button>
+    <div class="today">
+      <div class="greet"><h1>Good morning, ${who}</h1><div class="date">Sunday, 8 November 2026</div></div>
+      <div class="cnts">
+        ${cnt(unread, `Unread immediate alert${unread===1?'':'s'}`, `Unread alert${unread===1?'':'s'}`, 'red', "go('alerts','imm')")}
+        ${cnt(inv.length, `Invitation${inv.length===1?'':'s'} to join`, `Invitation${inv.length===1?'':'s'}`, 'amber', "go('invitations')")}
+        ${cnt(upcoming.length, 'Coming up in the next 40 days', 'Next 40 days', 'violet', "go('compliance',{tab:'calendar'})")}
+      </div>
     </div>
     <div class="section-h">Your jurisdictions</div>
-    <div class="grid jgrid mb20" style="--jc:${Math.min(js.length+1,4)}">${jcards}
-      <div class="jadd" style="min-height:0" onclick="go('settings','jurisdictions')"><div class="plus">+</div><b>Add a jurisdiction</b><span class="xs">Serbia, Albania, Kosovo, other US states…</span></div>
+    <div class="grid jgrid jgrid2 mb20" style="--jc:${Math.max(3,js.length)}">${jcards}
+      ${S.as?'':`<div class="jadd2" onclick="go('settings','jurisdictions')" title="Add a jurisdiction"><span class="plus">+</span><span class="nm-l">Add a jurisdiction</span><span class="nm-s">Add</span></div>`}
     </div>
     <div class="grid g2 mb20">
-      <div class="panel">
-        <div class="panel-header"><div><div class="panel-title">Needs your attention</div><div class="panel-sub">Immediate alerts · unread first</div></div><span class="link" onclick="go('alerts')">All alerts →</span></div>
-        ${imm.map(l=>{ const u=!S.read.has(l.id); return `<div class="att-row" onclick="openLaw('${l.id}')" style="${u?'background:#f6f7f9;box-shadow:inset 4px 0 0 #1d1f24':''}">
-          <div style="flex:1;min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${u?'<span class="pill-unread">UNREAD</span>':'<span class="pill-read">✓ Read</span>'}${jurTag(l.j)}${typePill(l.type)}${scopePill(l.scope)}</div>
-          <div class="item-title" style="${u?'font-weight:700':'font-weight:500;color:var(--ink-3)'}">${T(l)}</div>
-          <div class="item-sub">${l.overview.split('. ')[0]}.</div></div>
-          <div class="item-right">${dueHtml(l)}<span class="xs muted">${inDays(l.deadline)}</span></div></div>`; }).join('') || '<div class="empty">Nothing urgent.</div>'}
+      <div class="panel" style="align-self:start">
+        <div class="panel-header"><div class="panel-title">Needs your attention</div></div>
+        ${shown.map(l=>lawRow(l,'attOpen','RENDER.dashboard()',false)).join('') || '<div class="empty">Nothing urgent.</div>'}
+        ${imm.length>3?`<button type="button" class="view-all" onclick="S.attAll=!S.attAll;S.attOpen=null;RENDER.dashboard()">${S.attAll?'Show fewer':`View all ${imm.length}`}</button>`:''}
       </div>
-      <div class="panel">
-        <div class="panel-header"><div><div class="panel-title">Coming up</div><div class="panel-sub">Next 40 days across your jurisdictions</div></div><span class="link" onclick="go('compliance',{tab:'calendar'})">Calendar →</span></div>
-        ${upcoming.map(e=>{ const l=byId(e.law); return `<div class="up-row" onclick="openLaw('${e.law}')"><div class="up-date"><b>${+e.d.slice(8)}</b><span>${MONTHS[+e.d.slice(5,7)-1]}</span></div>${flag(l.j)}<div style="min-width:0;flex:1"><div class="small" style="font-weight:500;color:var(--ink)">${e.t}</div><div class="xs muted">${JUR[l.j].name} · ${inDays(e.d)}</div></div><span class="ev ${e.c}" style="margin:0">${EV_LABEL[e.c]}</span></div>`; }).join('')}
+      <div class="panel" style="align-self:start">
+        <div class="panel-header"><div class="panel-title">Coming up</div><span class="link" onclick="go('compliance',{tab:'calendar'})">Calendar →</span></div>
+        ${(S.upAll ? upcoming : upcoming.slice(0,3)).map(e=>{ const l=byId(e.law); return `<div class="up-row" onclick="openLaw('${e.law}')"><div class="up-date"><b>${+e.d.slice(8)}</b><span>${MONTHS[+e.d.slice(5,7)-1]}</span></div>${flag(l.j)}<div style="min-width:0;flex:1"><div class="small" style="font-weight:500;color:var(--ink)">${e.t}</div><div class="xs muted">${JUR[l.j].name} · ${inDays(e.d)}</div></div><span class="ev ${e.c}" style="margin:0">${EV_LABEL[e.c]}</span></div>`; }).join('') || '<div class="empty">Nothing in the next 40 days.</div>'}
+        ${upcoming.length>3?`<button type="button" class="view-all" onclick="S.upAll=!S.upAll;RENDER.dashboard()">${S.upAll?'Show fewer':`View all ${upcoming.length}`}</button>`:''}
       </div>
-    </div>
-    <div class="panel mb20">
-      <div class="panel-header"><div><div class="panel-title">Legislative pipeline</div><div class="panel-sub">What is coming before it becomes law — each jurisdiction follows its own procedure</div></div><div class="legend"><span><i style="background:var(--t-draft)"></i>In development</span><span><i style="background:var(--t-official)"></i>Adopted</span></div></div>
-      ${lanes}
     </div>
     <div class="panel">
-      <div class="panel-header"><div class="panel-title">Your team this week</div><span class="link" onclick="go('team')">Team →</span></div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0">
-      ${team.map(k=>{ const open=Object.values(PLANS).flat().filter(s=>s.who===k && s.s!=='done').length; const late=Object.values(PLANS).flat().filter(s=>s.who===k && s.s==='late').length; const own=LAWS.filter(l=>l.owner===k).length; return `<div class="up-row" onclick="go('team')">${av(k)}<div style="flex:1;min-width:0"><div class="small" style="font-weight:600">${PEOPLE[k].name}</div><div class="xs muted">${own} item${own===1?'':'s'} owned · ${open} open step${open===1?'':'s'}${late?` · <span style="color:var(--red);font-weight:600">${late} overdue</span>`:''}</div></div></div>`; }).join('')}
-      </div>
-    </div>
-    ${inv.length?`<div class="panel mt20"><div class="panel-header"><div><div class="panel-title">Invitations to join</div><div class="panel-sub">If you do not decline, you are joined automatically on the date shown</div></div><span class="link" onclick="go('positions')">All files →</span></div>
-      ${inv.map(c=>{ const l=c.law?byId(c.law):null; return `<div class="inv"><div class="avatar ${c.j==='AZ'?'av-b':'av-a'}">${c.openedBy.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
-        <div style="flex:1;min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(c.j)}<span class="badge b-accent">${c.kind}</span>${l?scopePill(l.scope):''}${c.fast?'<span class="badge b-amber">Fast-track</span>':''}</div>
+      <div class="panel-header"><div class="panel-title">Legislative pipeline ${tip('What is coming before it becomes law. Each jurisdiction follows its own procedure. Click any act to open its summary, text and official source.')}</div><div class="legend"><span><i style="background:var(--t-draft)"></i>In development</span><span><i style="background:var(--t-official)"></i>Adopted</span></div></div>
+      ${lanes}
+    </div>`;
+};
+
+/* ================= INVITATIONS ================= */
+RENDER.invitations = function(){
+  const inv = COLLAB.filter(c=>c.you==='invited' && inJur(c)).sort((a,b)=>a.autoJoin.localeCompare(b.autoJoin));
+  document.getElementById('view-invitations').innerHTML = `
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Invitations to join ${tip('Other companies invite you to join their position papers and joint requests. If you do not decline, you are joined automatically on the date shown. Each invitation also arrives by email.')}</div><span class="link" onclick="go('positions')">All joint files →</span></div>
+      ${inv.map(c=>{ const l=c.law?byId(c.law):null; return `<div class="inv"><div class="avatar ${c.j==='AZ'?'av-b':'av-a'}">${initials(c.openedBy)}</div>
+        <div style="flex:1;min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(c.j)}<span class="badge b-accent">${c.kind}</span>${c.fast?'<span class="badge b-amber">Fast-track</span>':''}</div>
         <div class="item-title"><b>${c.openedBy}</b> invited you: ${c.title}</div>
-        <div class="item-sub">${l?T(l)+' · ':''}Input until ${fmt(c.dates[0])} · ${c.participants} companies so far</div>
-        <span class="autojoin">You will be joined automatically on ${fmt(c.autoJoin)} unless you decline</span></div>
-        <div class="row wrap" style="gap:6px"><button class="btn btn-sm btn-primary" onclick="joinFile('${c.id}')">Join now</button><button class="btn btn-sm" onclick="go('positions',{space:'${c.id}'})">View file</button><button class="btn btn-sm" onclick="declineFile('${c.id}')">Decline</button></div></div>`; }).join('')}</div>`:''}`;
+        <div class="inv-meta">${l?shortName(l)+' · ':''}Input until ${fmtShort(c.dates[0])} · ${c.participants} companies so far</div>
+        <span class="autojoin">Joined automatically on ${fmt(c.autoJoin)} unless you decline</span></div>
+        <div class="row wrap inv-actions" style="gap:6px"><button class="btn btn-sm btn-primary" onclick="joinFile('${c.id}')">Join now</button><button class="btn btn-sm" onclick="go('positions',{space:'${c.id}'})">View file</button><button class="btn btn-sm" onclick="declineFile('${c.id}')">Decline</button></div></div>`; }).join('') || '<div class="empty">No open invitations. New ones also arrive by email.</div>'}
+    </div>`;
 };
 
 /* ================= ALERTS ================= */
-function alertCard(l){
-  const u = !S.read.has(l.id);
-  return `<div class="acard ${u?'unread':'read'}" onclick="openLaw('${l.id}')">
-    <div class="row between" style="align-items:flex-start;gap:16px">
-      <div style="min-width:0;flex:1">
-        <div class="row wrap" style="gap:7px;margin-bottom:6px">${u?'<span class="pill-unread">UNREAD</span>':'<span class="pill-read">✓ Read</span>'}${jurTag(l.j)}${typePill(l.type)}${newBadge(l)}${scopePill(l.scope)}</div>
-        <div class="item-title">${T(l)}</div>
-        <div class="small dimmable" style="color:var(--ink-2);margin-top:4px;line-height:1.5">${l.overview}</div>
-        <div class="row wrap mt8 dimmable" style="gap:6px">${impTags(l)}</div>
-      </div>
-      <div class="item-right">${dueHtml(l)}<span class="xs muted">${inDays(l.deadline)}</span><span class="xs muted">${verLabel(l)}</span></div>
-    </div>
-    <div class="row wrap mt12" style="gap:8px" onclick="event.stopPropagation()">
-      <button class="btn btn-sm btn-primary" onclick="openLaw('${l.id}')">Open summary &amp; text</button>
-      ${ownerBtn(l)}
-      ${l.escalate ? (S.escalated[l.id] ? `<span class="badge b-gray">Escalated on ${S.escalated[l.id]}</span>` : `<button class="btn btn-sm" onclick="escalateModal('${l.id}')">Escalate…</button>`) : ''}
-      <span style="flex:1"></span>
-      <button class="btn btn-sm" onclick="${u?`S.read.add('${l.id}')`:`S.read.delete('${l.id}')`};rerender();toast('${u?'Marked as read':'Marked as unread'}')">${u?'Mark as read':'Mark as unread'}</button>
-    </div>
-  </div>`;
-}
+function alertCard(l){ return lawRow(l, 'alertOpen', 'RENDER.alerts()', true); }
 const OUTSIDE = [
   ['Banking','MK','National Bank — draft decision on instant payments','Banks would process payments within seconds, around the clock. Urgent supplier payments may become cheaper.'],
   ['Construction','MK','Draft Law on Construction — digital building permits','All permit applications through the e-permit system, with shorter deadlines for municipalities. Relevant if you plan to extend the plant.'],
@@ -3684,17 +3968,15 @@ RENDER.alerts = function(){
   if(S.alertsTab==='imm') body = `<div class="panel">${imm.map(alertCard).join('') || '<div class="empty">No immediate alerts for this filter.</div>'}</div>`;
   else if(S.alertsTab==='dig'){
     const grp = jurList().map(j=>{ const items=dig.filter(l=>l.j===j); if(!items.length) return ''; return `<div class="panel-header"><div class="row">${jurTag(j,true)}</div><span class="xs muted">${items.length} item${items.length===1?'':'s'}</span></div>${items.map(alertCard).join('')}`; }).join('');
-    body = `<div class="notice mb16">Updates without a financial or serious operational impact are bundled once a week — next delivery <b>Monday 9 November, 08:00</b>. <span class="link" onclick="go('settings','alerts')">Change in Settings</span></div>
-      <div class="panel"><div class="panel-header"><div><div class="panel-title">Weekly digest · 9–15 November 2026</div><div class="panel-sub">${dig.length} items · grouped by jurisdiction</div></div><button class="btn btn-sm" onclick="digestPreview()">Preview email</button></div>${grp||'<div class="empty">Nothing in this week’s digest.</div>'}</div>`;
+    body = `<div class="panel"><div class="panel-header"><div class="panel-title">Weekly digest · 9–15 November 2026 ${tip('Updates without a financial or serious operational impact are bundled once a week. Next delivery: Monday 9 November, 08:00. You can change this in Settings → Alerts.')}</div><button class="btn btn-sm" onclick="digestPreview()">Preview email</button></div>${grp||'<div class="empty">Nothing in this week’s digest.</div>'}</div>`;
   } else if(S.alertsTab==='mon'){
     const out = OUTSIDE.filter(x=>S.jur==='all'||x[1]===S.jur);
-    body = `<div class="panel mb16"><div class="panel-header"><div><div class="panel-title">Monthly report — October 2026 · beyond your scope</div><div class="panel-sub">Important developments in other sectors that you were not alerted about</div></div><div class="row"><button class="btn btn-sm" onclick="toast('PDF report is being generated')">Download PDF</button><button class="btn btn-sm btn-primary" onclick="shareReport()">Send to team</button></div></div>
-      ${out.map(x=>`<div class="att-row" onclick="toast('Opening in Legal Base — you can start following it from there')"><span class="badge b-gray" style="min-width:92px;justify-content:center">${x[0]}</span><div style="flex:1;min-width:0"><div class="item-title">${x[2]}</div><div class="item-sub">${x[3]}</div></div>${flag(x[1])}</div>`).join('')}</div>
-      <div class="notice">Your own laws, policy files and positions are not repeated here — everything is already in your alerts and in <span class="link" onclick="go('files','all')">Monitoring → history</span>.</div>`;
+    body = `<div class="panel mb16"><div class="panel-header"><div class="panel-title">Monthly report — October 2026 · beyond your scope ${tip('Important developments in other sectors that you were not alerted about. Your own laws, files and positions are not repeated here — they are in your alerts and in Monitoring.')}</div><div class="row"><button class="btn btn-sm" onclick="toast('PDF report is being generated')">Download PDF</button><button class="btn btn-sm btn-primary" onclick="shareReport()">Send to team</button></div></div>
+      ${out.map(x=>`<div class="att-row" onclick="toast('Opening in Legal Base — you can start following it from there')"><span class="badge b-gray" style="min-width:92px;justify-content:center">${x[0]}</span><div style="flex:1;min-width:0"><div class="item-title">${x[2]}</div><div class="item-sub">${x[3]}</div></div>${flag(x[1])}</div>`).join('')}</div>`;
   } else body = `<div class="panel">${LAWS.filter(l=>inJur(l)&&sc(l)).map(alertCard).join('')}</div>`;
   document.getElementById('view-alerts').innerHTML = `
     <div class="row between wrap mb16" style="gap:10px">
-      <div class="tabs" style="margin:0">${tabs.map(t=>`<div class="tab ${S.alertsTab===t[0]?'active':''}" onclick="S.alertsTab='${t[0]}';RENDER.alerts()">${t[1]}${t[2]!==''?` <span class="n">${t[2]}</span>`:''}</div>`).join('')}</div>
+      <div class="tabs" style="margin:0">${tabs.map(t=>`<div class="tab ${S.alertsTab===t[0]?'active':''}" onclick="S.alertsTab='${t[0]}';S.alertOpen=null;RENDER.alerts()">${t[1]}${t[2]!==''?` <span class="n">${t[2]}</span>`:''}</div>`).join('')}</div>
       <div class="row wrap"><div class="seg">${[['all','All'],['Sector-specific','Sector-specific'],['Horizontal','Horizontal']].map(s=>`<button class="seg-btn ${S.alertsScope===s[0]?'active':''}" onclick="S.alertsScope='${s[0]}';RENDER.alerts()">${s[1]}</button>`).join('')}</div><button class="btn" onclick="markAllRead()">Mark all read</button><button class="btn" onclick="go('settings','alerts')">⚙ Alert settings</button></div>
     </div>${body}`;
 };
@@ -3717,15 +3999,14 @@ RENDER.files = function(){
   const list = base.filter(f=>S.filesTab==='all'||f.status===S.filesTab);
   const cnt = s => base.filter(f=>s==='all'||f.status===s).length;
   document.getElementById('view-files').innerHTML = `
-    <div class="small muted mb16" style="max-width:720px">Every policy file you engaged in — by comments, a position paper or an official request. A file stays <b>open</b> while the act is still being developed, and <b>closes</b> when it is adopted. Each jurisdiction follows its own procedure.</div>
     <div class="row between wrap mb16" style="gap:10px">
-      <div class="tabs" style="margin:0">${[['open','Open files'],['closed','Closed files'],['all','All']].map(t=>`<div class="tab ${S.filesTab===t[0]?'active':''}" onclick="S.filesTab='${t[0]}';RENDER.files()">${t[1]} <span class="n">${cnt(t[0])}</span></div>`).join('')}</div>
+      <div class="row" style="gap:4px"><div class="tabs" style="margin:0">${[['open','Open files'],['closed','Closed files'],['all','All']].map(t=>`<div class="tab ${S.filesTab===t[0]?'active':''}" onclick="S.filesTab='${t[0]}';RENDER.files()">${t[1]} <span class="n">${cnt(t[0])}</span></div>`).join('')}</div>${tip('Every policy file you engaged in — by comments, a position paper or an official request. A file stays open while the act is still being developed, and closes when it is adopted.')}</div>
       <div class="seg">${[['all','All'],['Sector-specific','Sector-specific'],['Horizontal','Horizontal']].map(s=>`<button class="seg-btn ${S.filesScope===s[0]?'active':''}" onclick="S.filesScope='${s[0]}';RENDER.files()">${s[1]}</button>`).join('')}</div>
     </div>
     ${list.map(f=>{ const l=byId(f.law); const yes=f.props.filter(p=>p[1]==='yes').length; const c=f.collab?COLLAB.find(x=>x.id===f.collab):null; const open=S.openHist[f.id];
       const stg = l.stages.map((s,i)=>{ const cls=i<l.stageIdx?'done':(i===l.stageIdx?'cur':''); return `${i?`<div class="stg-line ${i<=l.stageIdx?'done':''}"></div>`:''}<div class="stg ${cls}"><div class="d">${i<l.stageIdx?'✓':i+1}</div><div>${s[0]}<small>${s[1]||'—'}</small></div></div>`; }).join('');
       return `<div class="pfile">
-        <div class="panel-header"><div style="min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(l.j,true)}<span class="badge b-gray">${l.kind}</span>${scopePill(l.scope)}<span class="xs muted">${l.area}</span></div><div class="panel-title" style="font-size:15px">${T(l)}</div></div>
+        <div class="panel-header"><div style="min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(l.j,true)}<span class="badge b-gray">${l.kind}</span>${scopePill(l.scope)}</div><div class="panel-title" style="font-size:15px">${T(l)}</div></div>
           ${f.status==='open'?'<span class="badge b-blue">Open</span>':`<span class="badge b-gray">Closed · ${fmt(f.closed)}</span>`}</div>
         <div class="panel-body">
           <div class="row wrap small mb12" style="gap:6px"><span class="muted">Our input:</span><b>${f.input}</b><span class="muted">· ${fmt(f.on)} · ${f.with>1?'with '+f.with+' companies':'individually'}</span><span class="link" onclick="openDoc('${f.doc}')">View document</span></div>
@@ -3746,19 +4027,16 @@ function phaseStepper(c){ const ph=phasesOf(c); return `<div class="stepper">${p
 function youLabel(c){ return {opened:'Opened by you', joined:'You joined', invited:'You are invited', open:'Open to all members', declined:'Declined'}[c.you]; }
 function addDays(n){ const d=new Date(TODAY); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); }
 function fileCard(c){ const l=c.law?byId(c.law):null; return `<div class="fcard" onclick="go('positions',{space:'${c.id}'})">
-  <div class="panel-header"><div style="min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(c.j)}<span class="badge b-accent">${c.kind}${c.itype?' · '+c.itype:''}</span>${scopePill(l?l.scope:c.scope)}${c.fast?'<span class="badge b-amber">Fast-track</span>':''}</div><div class="panel-title">${c.title}</div><div class="panel-sub">${l?T(l):'New law'} · to ${c.to}</div></div></div>
-  <div class="fbody">${phaseStepper(c)}<div class="row between wrap small mt8" style="gap:6px"><span class="muted">${youLabel(c)} · ${c.participants} companies · opened by ${c.openedBy}</span><span class="${c.phase<4&&days(c.dates[Math.min(c.phase,3)])<=3?'due-soon':'muted'}">${c.phase<4?phasesOf(c)[c.phase]+' until '+fmtShort(c.dates[Math.min(c.phase,3)]):'Sent'}</span></div></div></div>`; }
+  <div class="panel-header"><div style="min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(c.j)}<span class="badge b-accent">${c.kind}${c.itype?' · '+c.itype:''}</span>${scopePill(l?l.scope:c.scope)}${c.fast?'<span class="badge b-amber">Fast-track</span>':''}</div><div class="panel-title">${c.title}</div></div></div>
+  <div class="fbody">${phaseStepper(c)}<div class="row between wrap small mt8" style="gap:6px"><span style="color:var(--ink-2)">${youLabel(c)} · ${c.participants} companies</span><span class="${c.phase<4&&days(c.dates[Math.min(c.phase,3)])<=3?'due-soon':'muted'}">${c.phase<4?phasesOf(c)[c.phase]+' until '+fmtShort(c.dates[Math.min(c.phase,3)]):'Sent'}</span></div></div></div>`; }
 RENDER.positions = function(){
   const el=document.getElementById('view-positions');
   if(S.openSpace){ renderSpace(COLLAB.find(c=>c.id===S.openSpace)); return; }
-  const inv = COLLAB.filter(c=>c.you==='invited' && inJur(c));
   const kinds=[['all','All'],['Position paper','Position papers'],['Joint official request','Joint official requests'],['Policy initiative','Policy initiatives']];
   const list = COLLAB.filter(c=>c.you!=='invited' && c.you!=='declined' && inJur(c) && (S.posKind==='all'||c.kind===S.posKind));
   el.innerHTML = `
-    <div class="row between wrap mb16" style="gap:10px"><div class="small muted" style="max-width:560px">Joint work with other companies: everyone gives input, Orlex drafts, everyone comments and co-signs, and Orlex sends the final text officially.</div>
-      <div class="row wrap"><button class="btn btn-primary" onclick="startFile('Position paper')">+ Position paper</button><button class="btn" onclick="startFile('Joint official request')">+ Joint official request</button><button class="btn" onclick="newInitiative()">+ Policy initiative</button></div></div>
-    <div class="notice mb16"><b>Timelines.</b> Standard: 10 days for input · Orlex drafts in 2 days · 3 days for comments · 2 days to co-sign. Fast-track when a consultation closes sooner: 3 days for input. All comments are visible to all participants, who can reply to each other.</div>
-    ${inv.length?`<div class="section-h">Invitations</div><div class="panel mb20">${inv.map(c=>`<div class="inv"><div style="flex:1;min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(c.j)}<span class="badge b-accent">${c.kind}</span>${c.fast?'<span class="badge b-amber">Fast-track</span>':''}</div><div class="item-title"><b>${c.openedBy}</b> invited you: ${c.title}</div><span class="autojoin">Joined automatically on ${fmt(c.autoJoin)} unless you decline</span></div><div class="row wrap" style="gap:6px"><button class="btn btn-sm btn-primary" onclick="joinFile('${c.id}')">Join now</button><button class="btn btn-sm" onclick="go('positions',{space:'${c.id}'})">View</button><button class="btn btn-sm" onclick="declineFile('${c.id}')">Decline</button></div></div>`).join('')}</div>`:''}
+    <div class="row wrap mb16" style="gap:10px">
+      <div class="row wrap"><button class="btn btn-primary" onclick="startFile('Position paper')">+ Position paper</button><button class="btn" onclick="startFile('Joint official request')">+ Joint official request</button><button class="btn" onclick="newInitiative()">+ Policy initiative</button>${tip('Joint work with other companies: everyone gives input, Orlex drafts, everyone comments and co-signs, and Orlex sends the final text officially. Standard timeline: 10 days for input · 2 days for Orlex to draft · 3 days for comments · 2 days to co-sign. Fast-track when a consultation closes sooner: 3 days for input.')}</div></div>
     <div class="filters">${kinds.map(k=>`<span class="chip ${S.posKind===k[0]?'active':''}" onclick="S.posKind='${k[0]}';RENDER.positions()">${k[1]}</span>`).join('')}<span style="flex:1"></span><span class="link" onclick="go('files','all')">Submitted files are tracked in Monitoring →</span></div>
     <div class="grid g2">${list.map(fileCard).join('') || '<div class="panel"><div class="empty">No files of this type.</div></div>'}</div>`;
 };
@@ -3894,7 +4172,7 @@ RENDER.compliance = function(){
     const pid=S.comp.plan, l=byId(pid), st=PLANS[pid];
     const opts = k => peopleFor(l.j).filter(x=>!PEOPLE[x].mgmt).map(kk=>`<option value="${kk}" ${kk===k?'selected':''}>${PEOPLE[kk].name}</option>`).join('');
     body = `<div class="row wrap mb16" style="gap:6px">${plans.map(id=>`<span class="chip ${id===pid?'active':''}" onclick="S.comp.plan='${id}';RENDER.compliance()">${flag(byId(id).j,14)} ${byId(id).title.split(' — ')[0]}</span>`).join('')}</div>
-      <div class="panel"><div class="panel-header"><div style="min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(l.j,true)}${scopePill(l.scope)}</div><div class="panel-title">${T(l)}</div><div class="panel-sub">Steps suggested by Orlex — click any step to edit the wording</div></div>
+      <div class="panel"><div class="panel-header"><div style="min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(l.j,true)}${scopePill(l.scope)}</div><div class="panel-title">${T(l)} ${tip('Steps suggested by Orlex. Click any step to edit the wording.')}</div></div>
         <div class="row"><button class="btn btn-sm" onclick="openLaw('${pid}')">Open law</button><button class="btn btn-sm" onclick="toast('Reminders sent to everyone with open steps')">Remind all</button><button class="btn btn-sm" onclick="toast('Plan exported to Excel')">Export</button></div></div>
       <div class="step-row head"><span>#</span><span>Implementation step</span><span>Responsible</span><span>Due</span><span>Status</span><span></span></div>
       ${st.map((s,i)=>`<div class="step-row"><span class="muted">${i+1}</span><div><input class="step-input" value="${esc(s.t)}" onchange="editStep('${pid}',${i},this.value)" title="Click to edit">${s.art?`<span class="link xs" style="margin-left:6px" onclick="openLaw('${pid}',{art:'${(l.changes.find(c=>c[1]===s.art)||[''])[0]}'})">${s.art}</span>`:''}${s.ev?`<span class="xs muted" style="margin-left:6px">📎 evidence</span>`:''}</div>
@@ -3917,21 +4195,20 @@ RENDER.compliance = function(){
       <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="cal-h">${d}</div>`).join('')}${cells}</div></div>
       <div class="panel"><div class="panel-header"><div class="panel-title">${S.comp.sel?fmt(S.comp.sel):MONTHS_L[m-1]+' '+y} · ${sel.length} date${sel.length===1?'':'s'}</div>${S.comp.sel?`<span class="link" onclick="S.comp.sel=null;RENDER.compliance()">Whole month</span>`:''}</div>
       ${sel.map(e=>{ const l=byId(e.law); return `<div class="list-row" onclick="openLaw('${e.law}')"><span class="ev ${e.c}" style="margin:0;min-width:70px;text-align:center">${fmtShort(e.d)}</span>${flag(l.j)}<div style="flex:1;min-width:0"><div class="item-title" style="font-size:13px">${e.t}</div><div class="item-sub">${JUR[l.j].name} · ${T(l)}</div></div><span class="xs muted">${inDays(e.d)}</span></div>`; }).join('')||'<div class="empty">No dates on this day.</div>'}
-      <div class="panel-footer"><span>Reminders go out 7 days and 1 day before each date</span><span class="link" onclick="go('settings','alerts')">Change reminders →</span></div></div>`;
+      <div class="panel-footer"><span>Reminders ${tip('Reminders go out 7 days and 1 day before each date.')}</span><span class="link" onclick="go('settings','alerts')">Change reminders →</span></div></div>`;
   } else {
-    body = `<div class="panel"><div class="panel-header"><div><div class="panel-title">Obligations &amp; evidence — audit-ready: ${ev} of ${steps.length}</div><div class="panel-sub">Keep proof of each completed obligation in one place, ready for an inspection or audit</div></div><button class="btn btn-sm" onclick="toast('Audit pack (PDF + attachments) is being prepared')">Export audit pack</button></div>
+    body = `<div class="panel"><div class="panel-header"><div class="panel-title">Obligations &amp; evidence — audit-ready: ${ev} of ${steps.length} ${tip('Keep proof of each completed obligation in one place, ready for an inspection or audit.')}</div><button class="btn btn-sm" onclick="toast('Audit pack (PDF + attachments) is being prepared')">Export audit pack</button></div>
       <table class="mx"><tr><th>Obligation</th><th>Law</th><th>Responsible</th><th>Due</th><th>Status</th><th>Evidence</th></tr>
       ${steps.sort((a,b)=>a.due.localeCompare(b.due)).map(s=>{ const l=byId(s.pid); return `<tr><td class="small" style="font-weight:500">${s.t}</td><td><span class="row" style="gap:6px">${flag(l.j)}<span class="link xs" onclick="openLaw('${l.id}')">${l.title.split(' — ')[0]}</span></span></td><td>${av(s.who)}</td><td class="date-mono ${s.s!=='done'&&days(s.due)<0?'due-soon':''}">${fmtShort(s.due)}</td><td><button class="status ${s.s}" onclick="cycleStatus('${s.pid}',${s.i})">${ST_LABEL[s.s]}</button></td><td>${s.ev?`<span class="link xs" onclick="toast('Opening ${esc(s.ev).replace(/'/g,'')}')">📎 ${s.ev}</span>`:`<button class="btn btn-xs" onclick="uploadEv('${s.pid}',${s.i})">+ Add evidence</button>`}</td></tr>`; }).join('')}</table></div>`;
   }
   document.getElementById('view-compliance').innerHTML = `
-    <div class="notice mb16">Compliance covers acts that are <b>adopted and published</b>. Orlex suggests the steps; your team edits them, assigns people, tracks deadlines and keeps the evidence.</div>
     <div class="grid g4 mb20">
       <div class="kpi" onclick="S.comp.tab='overview';RENDER.compliance()"><div class="l">Active plans</div><div class="v">${plans.length}</div><div class="go">Overview →</div></div>
       <div class="kpi" onclick="S.comp.tab='plans';RENDER.compliance()"><div class="l">Steps completed</div><div class="v">${done}/${steps.length}</div><div class="go">Open plans →</div></div>
       <div class="kpi" onclick="compOverdue()" style="${late?'border-color:rgba(192,57,43,.35)':''}"><div class="l">Overdue</div><div class="v" style="color:${late?'var(--red)':'inherit'}">${late}</div><div class="go">Fix now →</div></div>
       <div class="kpi" onclick="S.comp.tab='evidence';RENDER.compliance()"><div class="l">Evidence on file</div><div class="v">${ev}/${steps.length}</div><div class="go">Obligations &amp; evidence →</div></div>
     </div>
-    <div class="row between wrap mb16" style="gap:10px"><div class="tabs" style="margin:0">${tabs.map(t=>`<div class="tab ${S.comp.tab===t[0]?'active':''}" onclick="S.comp.tab='${t[0]}';RENDER.compliance()">${t[1]}</div>`).join('')}</div>
+    <div class="row between wrap mb16" style="gap:10px"><div class="row" style="gap:4px"><div class="tabs" style="margin:0">${tabs.map(t=>`<div class="tab ${S.comp.tab===t[0]?'active':''}" onclick="S.comp.tab='${t[0]}';RENDER.compliance()">${t[1]}</div>`).join('')}</div>${tip('Compliance covers acts that are adopted and published. Orlex suggests the steps; your team edits them, assigns people, tracks deadlines and keeps the evidence.')}</div>
       <div class="seg">${[['all','All'],['Sector-specific','Sector-specific'],['Horizontal','Horizontal']].map(s=>`<button class="seg-btn ${S.comp.scope===s[0]?'active':''}" onclick="S.comp.scope='${s[0]}';RENDER.compliance()">${s[1]}</button>`).join('')}</div></div>${body}`;
 };
 function compOverdue(){ const p=Object.keys(PLANS).find(id=>inJur(byId(id)) && PLANS[id].some(s=>s.s==='late')); if(p){ S.comp.plan=p; S.comp.scope='all'; } S.comp.tab=p?'plans':'evidence'; RENDER.compliance(); if(!p) toast('Nothing overdue for this filter'); }
@@ -3960,7 +4237,7 @@ function legalResults(){
 }
 function renderLegalResults(){
   const r=legalResults(), q=S.legal.q.trim(); const el=document.getElementById('legal-results'); if(!el) return;
-  el.innerHTML = `<div class="panel-header"><div class="panel-title">${r.length} result${r.length===1?'':'s'}${q?` for “${esc(q)}”`:''}</div><span class="xs muted">Titles, article text and gazette numbers · in your preferred language</span></div>` +
+  el.innerHTML = `<div class="panel-header"><div class="panel-title">${r.length} result${r.length===1?'':'s'}${q?` for “${esc(q)}”`:''}</div></div>` +
     (r.map(c=>{ const l=c[7]?byId(c[7]):null; const st=catStatus(c); return `<div class="list-row" onclick="${l?`openLaw('${l.id}')`:`catPreview('${c[0]}')`}"><div class="stripe ${st==='dev'?'s-draft':st==='call'?'s-call':'s-official'}"></div><div style="flex:1;min-width:0">
       <div class="row wrap" style="gap:7px;margin-bottom:4px">${jurTag(c[1])}<span class="badge b-gray">${c[2]}</span>${scopePill(c[4])}${st==='dev'?'<span class="badge b-blue">In development</span>':st==='call'?'<span class="badge b-amber">Open call</span>':'<span class="badge b-green">In force</span>'}${l&&l.articles?`<span class="badge b-accent">Consolidated text · ${l.versions.length} version${l.versions.length>1?'s':''}</span>`:''}${S.follow.has(c[0])?'<span class="xs muted">✓ Followed</span>':''}</div>
       <div class="item-title">${hl(catTitle(c),q)}</div>
@@ -3991,7 +4268,7 @@ RENDER.legal = function(){
     const types=['all','Position paper','Official request','Letter','Comments','Analysis'];
     const docs=DOCS.filter(d=>inJur(d)&&(S.legal.dtype==='all'||d.type===S.legal.dtype)).sort((a,b)=>b.date.localeCompare(a.date));
     body = `<div class="filters">${types.map(t=>`<span class="chip ${S.legal.dtype===t?'active':''}" onclick="S.legal.dtype='${t}';RENDER.legal()">${t==='all'?'All documents':t+'s'}</span>`).join('')}</div>
-      <div class="panel"><div class="panel-header"><div><div class="panel-title">${docs.length} documents</div><div class="panel-sub">Every position paper, letter, request and analysis sent to authorities through Orlex</div></div><button class="btn btn-sm" onclick="toast('All documents exported as a ZIP')">Export all</button></div>
+      <div class="panel"><div class="panel-header"><div class="panel-title">${docs.length} documents ${tip('Every position paper, letter, request and analysis sent to authorities through Orlex.')}</div><button class="btn btn-sm" onclick="toast('All documents exported as a ZIP')">Export all</button></div>
       ${docs.map(d=>`<div class="list-row" onclick="openDoc('${d.id}')"><div class="up-date"><b>${+d.date.slice(8)}</b><span>${MONTHS[+d.date.slice(5,7)-1]}</span></div><div style="flex:1;min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:3px">${jurTag(d.j)}<span class="badge b-accent">${d.type}</span>${d.reply?`<span class="badge b-green">${d.reply}</span>`:''}</div><div class="item-title">${d.title}</div><div class="item-sub">To ${d.to}${d.with>1?' · co-signed by '+d.with+' companies':''}</div></div><span class="link">Open →</span></div>`).join('')}</div>`;
   }
   document.getElementById('view-legal').innerHTML = `<div class="tabs">${tabs.map(t=>`<div class="tab ${S.legal.tab===t[0]?'active':''}" onclick="S.legal.tab='${t[0]}';RENDER.legal()">${t[1]}</div>`).join('')}</div>${body}`;
@@ -4026,7 +4303,7 @@ function renderChat(){
 }
 function sendChat(){ const i=document.getElementById('chat-q'); askAssistant(i.value); i.value=''; }
 RENDER.assistant = function(){
-  document.getElementById('view-assistant').innerHTML = `<div class="grid g-main"><div class="panel"><div class="panel-header"><div><div class="panel-title">Legal Assistant</div><div class="panel-sub">Answers from the consolidated texts in the Orlex base, with links to the exact article</div></div><span class="link" onclick="CHAT=[];renderChat()">New chat</span></div>
+  document.getElementById('view-assistant').innerHTML = `<div class="grid g-main"><div class="panel"><div class="panel-header"><div class="panel-title">Legal Assistant ${tip('Answers come from the consolidated texts in the Orlex base, with links to the exact article. Not legal advice.')}</div><span class="link" onclick="CHAT=[];renderChat()">New chat</span></div>
     <div class="chat"><div class="chat-log" id="chat-log"></div>
     <div class="sugg">${['How much overtime is allowed now?','Will our integrated permit expire?','What must we report under the Cyber Resilience Act?','What does the heat rule require in Arizona?'].map(s=>`<span class="chip" onclick="askAssistant(this.textContent)">${s}</span>`).join('')}</div>
     <div class="chat-in"><input class="input" id="chat-q" placeholder="Ask in English or Macedonian…" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn btn-primary" onclick="sendChat()">Ask</button></div></div></div>
@@ -4068,7 +4345,7 @@ RENDER.community = function(){
   }
   const areas=[...new Set(CASES.map(c=>c.area))];
   const list=CASES.filter(c=>inJur(c)&&(S.commArea==='all'||c.area===S.commArea));
-  el.innerHTML = `<div class="row between wrap mb16"><div class="small muted" style="max-width:600px">An open space for any topic — questions, advice and best practices between companies. A discussion can optionally be linked to a law or an active file.</div><button class="btn btn-primary" onclick="newCase()">+ Start a discussion</button></div>
+  el.innerHTML = `<div class="row wrap mb16" style="justify-content:flex-end;gap:8px">${tip('An open space for any topic — questions, advice and best practices between companies. A discussion can be linked to a law or an active file.')}<button class="btn btn-primary" onclick="newCase()">+ Start a discussion</button></div>
     <div class="filters"><span class="chip ${S.commArea==='all'?'active':''}" onclick="S.commArea='all';RENDER.community()">All topics</span>${areas.map(a=>`<span class="chip ${S.commArea===a?'active':''}" onclick="S.commArea='${a}';RENDER.community()">${a}</span>`).join('')}</div>
     <div class="panel">${list.map(c=>`<div class="case" onclick="go('community',{case:'${c.id}'})"><div class="votes ${c.voted?'on':''}" onclick="event.stopPropagation();voteCase('${c.id}')"><b>${c.votes}</b>useful</div><div style="flex:1;min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(c.j)}<span class="badge b-gray">${c.area}</span>${c.expert?'<span class="exp-tag">Expert answered</span>':''}${c.link?'<span class="xs muted">🔗 linked</span>':''}</div><div class="item-title">${esc(c.title)}</div><div class="item-sub">${c.anon?'Anonymous participant':esc(c.by)} · ${c.when} · ${c.replies.length} repl${c.replies.length===1?'y':'ies'}</div></div><span class="link">Open →</span></div>`).join('')||'<div class="empty">No discussions here yet.</div>'}</div>`;
 };
@@ -4095,21 +4372,26 @@ const RULES = [['Environment & permits','GI','DR','GI'],['Labour & employment','
 RENDER.team = function(){
   const ppl = Object.keys(PEOPLE).filter(k=>S.jur==='all'||PEOPLE[k].j===(S.jur==='AZ'?'AZ':'MK'));
   const sel = (j,k,i,c) => `<select class="select" style="padding:5px 8px;font-size:12.5px" onchange="RULES[${i}][${c}]=this.value;toast('New items in this area go to '+PEOPLE[this.value].name)">${peopleFor(j).filter(x=>!PEOPLE[x].mgmt).map(kk=>`<option value="${kk}" ${kk===k?'selected':''}>${PEOPLE[kk].name}</option>`).join('')}</select>`;
+  const steps = Object.values(PLANS).flat();
   document.getElementById('view-team').innerHTML = `
-    <div class="section-h">Compliance owners</div>
-    <div class="grid g2 mb16">${['ET','DR'].filter(k=>S.jur==='all'||PEOPLE[k].j===(S.jur==='AZ'?'AZ':'MK')).map(k=>{ const p=PEOPLE[k]; const js=Object.keys(JUR).filter(j=>JUR[j].owner===k); return `<div class="owner-card">${av(k,'lg')}<div style="flex:1"><div class="row wrap" style="gap:6px"><b>${p.name}</b>${js.map(j=>flag(j)).join('')}</div><div class="small muted">${p.role} · main responsible for ${js.map(j=>JUR[j].name).join(' and ')}</div><div class="row mt8"><button class="btn btn-sm" onclick="go('compliance',{tab:'evidence'})">Obligations &amp; evidence</button><button class="btn btn-sm" onclick="changeOwner('${k}')">Change</button></div></div></div>`; }).join('')}</div>
-    <div class="notice mb20">Orlex assigns every new development to a team member using the rules below. Compliance owners follow status and evidence in Compliance. You can nominate up to two compliance owners.</div>
-    <div class="grid g-main">
+    <div class="stack">
       <div class="panel"><div class="panel-header"><div class="panel-title">Team members</div><button class="btn btn-sm btn-primary" onclick="inviteMember()">+ Invite member</button></div>
-        ${ppl.map(k=>{ const p=PEOPLE[k]; const open=Object.values(PLANS).flat().filter(s=>s.who===k&&s.s!=='done').length; return `<div class="member">${av(k,'')}<div style="flex:1;min-width:0"><div class="small" style="font-weight:600">${p.name} ${p.owner?'<span class="badge b-accent" style="font-size:10px">Compliance owner</span>':''}${p.mgmt?'<span class="badge b-gray" style="font-size:10px">Management — receives escalations</span>':''}</div><div class="xs muted">${p.role} · ${JUR[p.j].name}</div></div><span class="xs muted">${open} open steps</span><button class="btn btn-xs" onclick="toast('Reminder sent to ${p.name}')">Remind</button><button class="btn btn-xs" onclick="editMember('${k}')">Edit</button></div>`; }).join('')}
+        ${ppl.map(k=>{ const p=PEOPLE[k], mine=steps.filter(s=>s.who===k), open=mine.filter(s=>s.s!=='done').length, late=mine.filter(s=>s.s==='late').length, own=LAWS.filter(l=>l.owner===k).length, js=Object.keys(JUR).filter(j=>JUR[j].owner===k);
+          return `<div class="member">${av(k,'')}
+          <div style="flex:1;min-width:0"><div class="row wrap" style="gap:6px"><b class="small">${p.name}</b>${p.owner?`<span class="badge b-accent" style="font-size:10px" title="Compliance owner for ${js.map(j=>JUR[j].name).join(' and ')}">Compliance owner ${js.map(j=>flag(j,14)).join('')}</span>`:''}${p.mgmt?'<span class="badge b-gray" style="font-size:10px">Management</span>':''}</div>
+            <div class="m-role">${p.role}<span class="m-see" title="Jurisdictions ${p.name.split(' ')[0]} can see">${seesLabel(p)}</span></div></div>
+          <div class="m-stats">${p.mgmt?'<span>Receives escalations</span>':`<span><b>${own}</b> item${own===1?'':'s'}</span><span><b>${open}</b> open step${open===1?'':'s'}</span>${late?`<span class="late"><b>${late}</b> overdue</span>`:''}`}</div>
+          <div class="row m-actions" style="gap:6px"><button class="btn btn-xs" onclick="toast('Reminder sent to ${p.name}')">Remind</button><button class="btn btn-xs" onclick="editMember('${k}')">Edit</button>${k!=='ET'&&!S.as?`<button class="btn btn-xs" onclick="startPreview('${k}')" title="See Orlex the way ${p.name} sees it">Preview</button>`:''}${p.owner?`<button class="btn btn-xs" onclick="changeOwner('${k}')">Change owner</button>`:''}</div></div>`; }).join('')}
       </div>
-      <div class="panel" style="align-self:start"><div class="panel-header"><div><div class="panel-title">Automatic assignment</div><div class="panel-sub">Area → responsible person per jurisdiction</div></div></div>
+      <div class="panel" style="overflow-x:auto"><div class="panel-header"><div class="panel-title">Automatic assignment ${tip('Orlex assigns every new development to a team member using these rules, by area and jurisdiction. Compliance owners follow status and evidence in Compliance. You can nominate up to two compliance owners.')}</div></div>
         <table class="mx"><tr><th>Area</th><th>${flag('MK',14)} MK</th><th>${flag('AZ',14)} AZ</th><th>${flag('EU',14)} EU</th></tr>${RULES.map((r,i)=>`<tr><td class="small">${r[0]}</td><td>${sel('MK',r[1],i,1)}</td><td>${sel('AZ',r[2],i,2)}</td><td>${sel('EU',r[3],i,3)}</td></tr>`).join('')}</table></div>
     </div>`;
 };
 function changeOwner(k){ const p=PEOPLE[k]; openModal({ sm:true, title:'Change compliance owner', body:peopleFor(p.j).filter(x=>!PEOPLE[x].mgmt).map(kk=>`<div class="option-card ${kk===k?'sel':''}" data-group="own" onclick="pick(this,'own')"><b>${PEOPLE[kk].name}</b><div>${PEOPLE[kk].role}</div></div>`).join(''), foot:[{label:'Cancel',fn:closeModal},{label:'Save',cls:'btn-primary',fn:()=>{closeModal();toast('Compliance owner updated');}}] }); }
-function inviteMember(){ openModal({ title:'Invite a team member', body:`<div class="field"><label>Name</label><input class="input" id="im-n"></div><div class="field"><label>Email</label><input class="input" placeholder="name@solvane.example"></div><div class="grid g2" style="gap:12px"><div class="field"><label>Jurisdiction</label><select class="select" style="width:100%"><option>North Macedonia</option><option>Arizona</option><option>European Union</option></select></div><div class="field"><label>Role</label><select class="select" style="width:100%"><option>Member — acts on assigned items</option><option>Compliance owner</option><option>Management — receives escalations</option><option>Viewer</option></select></div></div>`, foot:[{label:'Cancel',fn:closeModal},{label:'Send invitation',cls:'btn-primary',fn:()=>{closeModal();toast('Invitation sent to '+(val('im-n')||'new member'));}}] }); }
-function editMember(k){ const p=PEOPLE[k]; openModal({ sm:true, title:'Edit '+p.name, body:`<div class="field"><label>Role</label><input class="input" id="em-r" value="${esc(p.role)}"></div><div class="section-h">Areas</div>${[...new Set(RULES.map(r=>r[0]))].map(a=>`<label class="check"><input type="checkbox" ${RULES.some(r=>r[0]===a&&r.includes(k))?'checked':''}>${a}</label>`).join('')}`, foot:[{label:'Cancel',fn:closeModal},{label:'Save',cls:'btn-primary',fn:()=>{ p.role=val('em-r')||p.role; closeModal(); RENDER.team(); toast('Saved'); }}] }); }
+function inviteMember(){ openModal({ title:'Invite a team member', body:`<div class="field"><label>Name</label><input class="input" id="im-n"></div><div class="field"><label>Email</label><input class="input" placeholder="name@solvane.example"></div><div class="grid" style="gap:12px"><div class="field"><label>Role</label><select class="select" style="width:100%"><option>Member — acts on assigned items</option><option>Compliance owner</option><option>Management — receives escalations</option><option>Viewer</option></select></div></div>${seeChecks(['MK'])}`, foot:[{label:'Cancel',fn:closeModal},{label:'Send invitation',cls:'btn-primary',fn:()=>{closeModal();toast('Invitation sent to '+(val('im-n')||'new member'));}}] }); }
+function seeChecks(sel){ return `<div class="section-h" style="margin-top:14px">Can see</div><div class="see-checks">${['MK','AZ','EU'].map(j=>`<label class="check"><input type="checkbox" class="see-j" value="${j}" ${sel.includes(j)?'checked':''}>${flag(j,14)} ${JUR[j].name}</label>`).join('')}</div>`; }
+function seesLabel(p){ const s=p.see||[p.j]; return s.length===3 ? `Sees all ${s.map(j=>flag(j,14)).join('')}` : `Sees ${s.map(j=>flag(j,14)).join('')} ${s.length===1 ? JUR[s[0]].name.split(',')[0] : s.join(', ')}`; }
+function editMember(k){ const p=PEOPLE[k]; openModal({ sm:true, title:'Edit '+p.name, body:`<div class="field"><label>Role</label><input class="input" id="em-r" value="${esc(p.role)}"></div>${seeChecks(p.see||[p.j])}<div class="section-h mt12">Areas</div>${[...new Set(RULES.map(r=>r[0]))].map(a=>`<label class="check"><input type="checkbox" ${RULES.some(r=>r[0]===a&&r.includes(k))?'checked':''}>${a}</label>`).join('')}`, foot:[{label:'Cancel',fn:closeModal},{label:'Save',cls:'btn-primary',fn:()=>{ const see=[...document.querySelectorAll('.see-j:checked')].map(x=>x.value); if(!see.length){ toast('Choose at least one jurisdiction'); return; } p.role=val('em-r')||p.role; p.see=see; closeModal(); RENDER.team(); toast(p.name.split(' ')[0]+' now sees '+see.map(j=>JUR[j].name.split(',')[0]).join(', ')); }}] }); }
 
 /* ================= HELP & SUPPORT ================= */
 RENDER.support = function(){
@@ -4210,7 +4492,7 @@ function renderSpace(c){
       <div class="cm-panel" id="cm-panel"></div></div>`;
   } else {
     const posts=(c.posts||[]);
-    if(c.kind==='Policy initiative' && c.analysis) main += `<div class="panel mb16"><div class="panel-header"><div><div class="panel-title">Analysis — ${c.itype}</div><div class="panel-sub">Prepared by Orlex from the participants’ input</div></div></div><div class="panel-body">${c.analysis.map(a=>`<div class="rule"><div class="ic" style="background:${a[1]==='done'?'var(--green-light)':a[1]==='prog'?'var(--blue-light)':'var(--surface-2)'};color:${a[1]==='done'?'var(--green)':a[1]==='prog'?'var(--blue)':'var(--ink-3)'}">${a[1]==='done'?'✓':a[1]==='prog'?'…':'○'}</div><div><b>${a[0]}</b><div class="small muted">${a[2]}</div></div></div>`).join('')}</div></div>`;
+    if(c.kind==='Policy initiative' && c.analysis) main += `<div class="panel mb16"><div class="panel-header"><div class="panel-title">Analysis — ${c.itype} ${tip('Prepared by Orlex from the participants’ input.')}</div></div><div class="panel-body">${c.analysis.map(a=>`<div class="rule"><div class="ic" style="background:${a[1]==='done'?'var(--green-light)':a[1]==='prog'?'var(--blue-light)':'var(--surface-2)'};color:${a[1]==='done'?'var(--green)':a[1]==='prog'?'var(--blue)':'var(--ink-3)'}">${a[1]==='done'?'✓':a[1]==='prog'?'…':'○'}</div><div><b>${a[0]}</b><div class="small muted">${a[2]}</div></div></div>`).join('')}</div></div>`;
     main += `<div class="section-h">Contributions — article · issue · argument · proposed solution</div>${posts.map(p=>postHtml(c,'posts',p,true)).join('')||'<div class="empty">No contributions yet.</div>'}`;
     if(c.phase===0 && member) main += `<div class="panel mt12"><div class="panel-header"><div class="panel-title">Add your input</div></div><div class="panel-body">
       <div class="grid g2" style="gap:12px"><div class="field"><label>Article or topic</label>${l&&l.changes&&l.changes.length?`<select class="select" id="c-art" style="width:100%">${l.changes.map(x=>`<option>${x[1]}</option>`).join('')}<option>Other</option></select>`:`<input class="input" id="c-art" placeholder="e.g. Proposal, Art. 4">`}</div><div class="field"><label>&nbsp;</label><label class="check"><input type="checkbox" id="c-anon"> Post anonymously</label></div></div>
@@ -4222,7 +4504,7 @@ function renderSpace(c){
   }
   el.innerHTML = `
     <div class="row between wrap mb16"><span class="link" onclick="go('positions',{space:null})">← All files</span><div class="row wrap"><button class="btn btn-sm" onclick="participantsModal('${c.id}')">Participants · ${c.participants}</button>${member?`<button class="btn btn-sm" onclick="inviteCompanies('${c.id}')">Invite companies</button>`:''}${l?`<button class="btn btn-sm" onclick="openLaw('${l.id}')">Open the law</button>`:''}</div></div>
-    <div class="panel mb16"><div class="panel-header"><div style="min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(c.j,true)}<span class="badge b-accent">${c.kind}${c.itype?' · '+c.itype:''}</span>${scopePill(l?l.scope:c.scope)}${c.fast?'<span class="badge b-amber">Fast-track</span>':''}</div><div class="panel-title" style="font-size:16px">${c.title}</div><div class="panel-sub">To ${c.to} · opened by ${c.openedBy} · ${c.participants} companies · ${c.industry}</div></div><span class="badge b-gray">${youLabel(c)}</span></div>
+    <div class="panel mb16"><div class="panel-header"><div style="min-width:0"><div class="row wrap" style="gap:6px;margin-bottom:4px">${jurTag(c.j,true)}<span class="badge b-accent">${c.kind}${c.itype?' · '+c.itype:''}</span>${scopePill(l?l.scope:c.scope)}${c.fast?'<span class="badge b-amber">Fast-track</span>':''}</div><div class="panel-title" style="font-size:16px">${c.title} ${tip('To '+c.to+' · opened by '+c.openedBy+' · '+c.participants+' companies · '+c.industry)}</div></div><span class="badge b-gray">${youLabel(c)}</span></div>
       <div class="panel-body">${phaseStepper(c)}</div></div>
     ${c.you==='invited'?`<div class="dl-banner"><span style="flex:1"><b>${c.openedBy}</b> invited you. You will be joined automatically on <b>${fmt(c.autoJoin)}</b> unless you decline.</span><button class="btn btn-sm btn-primary" onclick="joinFile('${c.id}')">Join now</button><button class="btn btn-sm" onclick="declineFile('${c.id}')">Decline</button></div>`:''}
     ${c.you==='open'?`<div class="dl-banner" style="background:#f4f5f7;border-color:#e3e5e8;color:#2f333b"><span style="flex:1">This initiative is open to all members. Join to comment and co-sign.</span><button class="btn btn-sm btn-primary" onclick="joinFile('${c.id}')">Join</button></div>`:''}
@@ -4245,7 +4527,7 @@ function renderCmPanel(c){
   else if(c.phase===3 && c.signers){ const me=c.signers[0]; const s=c.signers.filter(x=>x[1]&&x[1]!=='you').length; action=`<div class="row between mt8" style="gap:8px"><span class="xs muted">${s} of ${c.signers.length} signed · comments closed</span>${me[1]==='you'?`<button class="btn btn-sm btn-primary" onclick="cosign('${c.id}')">Co-sign</button>`:'<span class="badge b-green">✓ You co-signed</span>'}</div>`; }
   else if(c.phase>=4) action=`<div class="xs muted mt8">Sent by Orlex to ${c.to}. <span class="link" style="font-size:11.5px" onclick="go('files','all')">Track in Monitoring →</span></div>`;
   else if(c.phase===1) action=`<div class="xs muted mt8">Working draft — early comments welcome until ${fmtShort(c.dates[1])}.</div>`;
-  el.innerHTML = `<div class="cm-head"><div class="row between"><b class="small">Comments · ${all.length}</b><span class="xs muted">visible to all participants</span></div>${action}</div>
+  el.innerHTML = `<div class="cm-head"><div class="row between"><b class="small">Comments · ${all.length} ${tip('Comments are visible to all participants. Click a paragraph in the document to comment on it, or write a general comment.')}</b></div>${action}</div>
     <div class="cm-list">${SEL_BLK?`<div class="row between xs mb8" style="gap:6px"><span class="muted">${list.length} on the selected paragraph</span><span class="link" style="font-size:11.5px" onclick="SEL_BLK=null;document.querySelectorAll('#doc-pages .blk.sel').forEach(x=>x.classList.remove('sel'));renderCmPanel(COLLAB.find(x=>x.id==='${c.id}'))">Show all</span></div>`:''}
       ${list.map(k=>{ const isR = CM_REPLY===k.id; return `<div class="cm-card ${k.mine?'mine':''} ${k.b&&k.b===SEL_BLK?'active':''}" onclick="if(event.target.closest('.post-a,.reply-box'))return;${k.b?`jumpBlk('${k.b}')`:''}">
         ${k.b?`<div class="cm-anchor">“${esc(blkText(doc,k.b).slice(0,90))}…”</div>`:'<div class="cm-anchor" style="border-color:#c9ccd3">General comment</div>'}
@@ -4256,7 +4538,7 @@ function renderCmPanel(c){
         ${isR?`<div class="reply-box"><input class="input" id="cm-reply" placeholder="Reply — everyone in the file sees it"><button class="btn btn-sm btn-primary" onclick="postCmReply('${c.id}','${k.id}')">Reply</button></div>`:''}
       </div>`; }).join('') || `<div class="empty" style="padding:20px 8px">${SEL_BLK?'No comments on this paragraph yet.':'No comments yet.'}</div>`}
     </div>
-    ${can?`<div class="cm-new">${SEL_BLK?`<div class="cm-anchor">Commenting on: “${esc(blkText(doc,SEL_BLK).slice(0,80))}…”</div>`:'<div class="xs muted mb8">Click a paragraph in the document to comment on it, or write a general comment.</div>'}<textarea class="input" id="cm-in" rows="3" placeholder="Write a comment…"></textarea><div class="row between mt8"><label class="check"><input type="checkbox" id="cm-anon"> Anonymous</label><button class="btn btn-sm btn-primary" onclick="postDocComment('${c.id}')">Comment</button></div></div>`:''}`;
+    ${can?`<div class="cm-new">${SEL_BLK?`<div class="cm-anchor">Commenting on: “${esc(blkText(doc,SEL_BLK).slice(0,80))}…”</div>`:''}<textarea class="input" id="cm-in" rows="3" placeholder="Write a comment…"></textarea><div class="row between mt8"><label class="check"><input type="checkbox" id="cm-anon"> Anonymous</label><button class="btn btn-sm btn-primary" onclick="postDocComment('${c.id}')">Comment</button></div></div>`:''}`;
 }
 function postDocComment(fid){ const c=COLLAB.find(x=>x.id===fid); const t=val('cm-in'); if(!t.trim()){ toast('Write a comment first'); return; } c.comments=c.comments||[]; c.comments.push({id:'k'+Date.now(), who:'Elena Trajkovska', co:'Solvane Components', av:'', mine:true, anon:checked('cm-anon'), b:SEL_BLK, txt:t, when:'just now', replies:[]}); renderDocPages(c); renderCmPanel(c); toast('Comment posted — visible to all participants'); }
 function postCmReply(fid, cid){ const c=COLLAB.find(x=>x.id===fid); const t=val('cm-reply'); if(!t.trim()){ toast('Write a reply first'); return; } const k=c.comments.find(x=>x.id===cid); k.replies=k.replies||[]; k.replies.push({who:'Elena Trajkovska', co:'Solvane Components', av:'', mine:true, txt:t, when:'just now'}); CM_REPLY=null; renderCmPanel(c); toast('Reply posted'); }
@@ -4331,9 +4613,9 @@ RENDER.partners = function(){
   const stat = (v,l) => `<div style="border:1px solid var(--border);border-radius:12px;padding:12px 14px"><div style="font-family:'DM Serif Display',serif;font-size:26px">${v}</div><div class="xs muted">${l}</div></div>`;
   document.getElementById('view-partners').innerHTML = `
   <div class="grid g-main mb16">
-    <div class="panel"><div class="panel-header"><div><div class="panel-title">Refer a company</div><div class="panel-sub">Companies you refer get their first paid month free — you get a free month for each one that subscribes</div></div></div>
+    <div class="panel"><div class="panel-header"><div class="panel-title">Refer a company ${tip('Companies you refer get their first paid month free — you get a free month for each one that subscribes. Your code SOLVANE also works on the sign-up page.')}</div></div>
       <div class="panel-body"><div class="ref-link"><code id="ref-url">https://orlex.ai/?ref=SOLVANE</code><button class="btn btn-sm" onclick="copyRef()">Copy link</button><button class="btn btn-sm btn-primary" onclick="referModal()">Invite by email</button></div>
-        <div class="xs muted mt8">Your code is <b>SOLVANE</b> — it also works on the sign-up page.</div></div>
+        </div>
       <div style="overflow-x:auto"><table class="mx"><tr><th>Company</th><th>Status</th><th>Plan</th><th>Since</th><th>Your reward</th></tr>
         ${REFERRALS.map(r=>`<tr><td><b class="small">${esc(r.co)}</b></td><td><span class="badge ${r.st==='Subscribed'?'b-green':r.st==='Free trial'?'b-blue':'b-gray'}">${r.st}</span></td><td class="small">${r.plan}</td><td class="xs muted">${fmt(r.date)}</td><td class="xs">${r.reward}</td></tr>`).join('')}</table></div>
     </div>
@@ -4342,7 +4624,7 @@ RENDER.partners = function(){
       <div class="panel"><div class="panel-header"><div class="panel-title">How it works</div></div><div class="panel-body small" style="color:var(--ink-2);line-height:1.8">1. Share your link or code<br>2. The company signs up and starts a free trial<br>3. When it subscribes, you both get a free month</div></div>
     </div>
   </div>
-  <div class="panel"><div class="panel-header"><div><div class="panel-title">Partner program</div><div class="panel-sub">For chambers, law firms, accounting firms and journalists who work with many companies</div></div><span class="link" onclick="location.hash='#partners'">Read more on orlex.ai →</span></div>
+  <div class="panel"><div class="panel-header"><div class="panel-title">Partner program ${tip('For chambers, law firms, accounting firms and journalists who work with many companies.')}</div><span class="link" onclick="location.hash='#partners'">Read more on orlex.ai →</span></div>
     <div class="panel-body"><div class="pt-grid">${PT_TYPES.map(t=>`<div class="pt-card"><h4>${t[1]}</h4><ul>${t[2].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn btn-sm" onclick="partnerModal('${t[0]}')">Apply</button></div>`).join('')}</div></div>
     <div class="pt-steps" style="border-top:1px solid var(--border)"><div><b>1 · Apply</b><span>We review every application personally</span></div><div><b>2 · Get your code</b><span>A link like orlex.ai/?ref=YOURCODE</span></div><div><b>3 · Share</b><span>Referred companies get their first month free</span></div><div><b>4 · Earn</b><span>Track sign-ups here; commission is paid quarterly</span></div></div>
   </div>`;
@@ -4367,12 +4649,12 @@ RENDER.settings = function(){
   const nav=[['profile','Company profile & onboarding'],['matrix','Relevance matrix'],['laws','Laws you follow'],['alerts','Alerts & notifications'],['jurisdictions','Jurisdictions & language'],['plan','Plan & billing']];
   let b='';
   if(S.settings==='profile'){
-    b=`<div class="panel mb16"><div class="panel-header"><div><div class="panel-title">Guided onboarding</div><div class="panel-sub">How Orlex learns which regulation is relevant for Solvane Components</div></div><span class="badge b-accent">Step 3 of 4</span></div><div class="panel-body"><div class="onb">
+    b=`<div class="panel mb16"><div class="panel-header"><div class="panel-title">Guided onboarding ${tip('How Orlex learns which regulation is relevant for Solvane Components. The joint relevance analysis is about relevance at operational level — which rules touch which process. The strategic meeting in Expert Support is different: it is with management, about company priorities.')}</div><span class="badge b-accent">Step 3 of 4</span></div><div class="panel-body"><div class="onb">
       <div class="onb-step done"><div class="no">✓</div><h5>Orlex prepares an initial relevance matrix</h5><p>From your activities, permits, sites, products and workforce. Done 02 Sep 2026.</p><button class="btn btn-sm" onclick="go('settings','matrix')">View matrix</button></div>
       <div class="onb-step done"><div class="no">✓</div><h5>Your legal representative selects and refines</h5><p>Elena adjusted 4 areas and added 2 laws. Done 09 Sep 2026.</p><button class="btn btn-sm" onclick="go('settings','laws')">Review laws</button></div>
       <div class="onb-step cur"><div class="no">3</div><h5>Joint relevance analysis — operational level</h5><p>With an Orlex analyst, walk through your sites, processes, permits, products and suppliers to confirm which laws apply day to day.</p><button class="btn btn-sm btn-primary" onclick="jointAnalysisModal()">Schedule the analysis</button></div>
       <div class="onb-step"><div class="no">4</div><h5>Continuous improvement</h5><p>Orlex learns from your feedback and use, and notifies you when something new may be relevant.</p><button class="btn btn-sm" onclick="feedbackModal()">Give feedback</button></div>
-    </div><div class="notice mt16">The <b>joint relevance analysis</b> is about relevance at operational level — which rules touch which process. The <b>strategic meeting</b> in Expert Support is different: it is with management, about company priorities. <span class="link" onclick="go('experts')">Expert Support →</span></div></div></div>
+    </div></div></div>
     <div class="panel"><div class="panel-header"><div class="panel-title">Company profile</div><button class="btn btn-sm btn-primary" onclick="toast('Profile saved — relevance will be recalculated tonight')">Save</button></div><div class="panel-body">
       <div class="grid g3" style="gap:14px">${['MK','AZ','EU'].map(j=>`<div style="border:1px solid var(--border);border-radius:12px;padding:14px"><div class="row mb12">${jurTag(j,true)}</div>
         <div class="field"><label>${j==='EU'?'Market presence':'Legal entity'}</label><input class="input" value="${esc(JUR[j].entity)}"></div>
@@ -4384,14 +4666,14 @@ RENDER.settings = function(){
     b=`<div class="grid g2 mb16"><div class="panel"><div class="panel-header"><div class="panel-title">How relevance is determined</div></div><div class="panel-body">
       ${[['1','Your profile','Activities, permits, sites, products, workforce and the areas in this matrix.','var(--accent-light)','var(--accent)'],['2','Article-level reading','Each article of a new text is matched to obligations for companies like yours.','var(--blue-light)','var(--blue)'],['3','Score','Direct — creates an obligation for you. Indirect — affects your costs, suppliers or market. Info — worth knowing.','var(--green-light)','var(--green)']].map(r=>`<div class="rule"><div class="ic" style="background:${r[3]};color:${r[4]}">${r[0]}</div><div><b>${r[1]}</b><div class="small muted">${r[2]}</div></div></div>`).join('')}</div></div>
       <div class="panel"><div class="panel-header"><div class="panel-title">The process</div></div><div class="panel-body small" style="color:var(--ink-2);line-height:1.7">1. Orlex proposes the matrix <span class="src orlex">Orlex</span><br>2. Your legal representative selects and refines it <span class="src you">You</span><br>3. Joint relevance analysis at operational level<br>4. Continuous improvement from feedback and use — Orlex notifies you when something new may be relevant.<div class="row mt12"><button class="btn btn-sm" onclick="MATRIX.forEach(m=>m.src='orlex');RENDER.settings();toast('Matrix reset to the Orlex proposal')">Reset to Orlex proposal</button></div></div></div></div>
-      <div class="panel"><div class="panel-header"><div><div class="panel-title">Relevance matrix</div><div class="panel-sub">Click a level to change it — your changes are marked “You”</div></div><button class="btn btn-sm btn-primary" onclick="toast('Matrix saved')">Save matrix</button></div>
+      <div class="panel"><div class="panel-header"><div class="panel-title">Relevance matrix ${tip('Click a level to change it — your changes are marked “You”.')}</div><button class="btn btn-sm btn-primary" onclick="toast('Matrix saved')">Save matrix</button></div>
       <div style="overflow-x:auto"><table class="mx"><tr><th>Area</th>${['MK','AZ','EU'].map(j=>`<th>${flag(j,14)} ${j==='MK'?'N. Macedonia':j==='AZ'?'Arizona':'EU'}</th>`).join('')}<th>Basis</th><th>Set by</th></tr>
       ${MATRIX.map((m,i)=>`<tr><td><b class="small">${m.a}</b></td>${['MK','AZ','EU'].map(j=>`<td><div class="lvl">${Object.entries(LVL).map(([k,lab])=>`<span class="${m[j]===k?'on '+k:''}" onclick="setLvl(${i},'${j}','${k}')">${lab}</span>`).join('')}</div></td>`).join('')}<td class="xs muted">${m.why}</td><td><span class="src ${m.src}">${m.src==='orlex'?'Orlex':'You'}</span></td></tr>`).join('')}</table></div></div>`;
   } else if(S.settings==='laws'){
     const sug=SUGGESTED.filter(s=>!S.dismissed.has(s.id)&&!S.follow.has(s.id)).map(s=>({...s,c:CATALOG.find(c=>c[0]===s.id)})).filter(s=>S.jur==='all'||s.c[1]===S.jur);
     const areas=[...new Set(CATALOG.map(c=>c[3]))].sort();
-    b=`${sug.length?`<div class="panel mb16" style="border-color:rgba(102,17,215,.3)"><div class="panel-header"><div><div class="panel-title">Orlex suggests ${sug.length} law${sug.length>1?'s':''} that may be relevant</div><div class="panel-sub">Based on your profile — notified on 06 Nov</div></div></div>${sug.map(s=>`<div class="list-row" style="cursor:default">${flag(s.c[1])}<div style="flex:1;min-width:0"><div class="item-title">${catTitle(s.c)}</div><div class="item-sub">${s.why}</div></div><button class="btn btn-sm btn-primary" onclick="S.follow.add('${s.id}');RENDER.settings();toast('You now follow this law')">Follow</button><button class="btn btn-sm" onclick="S.dismissed.add('${s.id}');RENDER.settings();toast('Dismissed — Orlex learns from this')">Not relevant</button></div>`).join('')}</div>`:''}
-    <div class="panel"><div class="panel-header"><div><div class="panel-title">All laws in your jurisdictions</div><div class="panel-sub">Ticked automatically from your matrix — follow or unfollow any law at any time, and choose its alert level</div></div><span class="xs muted" id="cat-count"></span></div>
+    b=`${sug.length?`<div class="panel mb16" style="border-color:rgba(102,17,215,.3)"><div class="panel-header"><div class="panel-title">Orlex suggests ${sug.length} law${sug.length>1?'s':''} that may be relevant</div></div>${sug.map(s=>`<div class="list-row" style="cursor:default">${flag(s.c[1])}<div style="flex:1;min-width:0"><div class="item-title">${catTitle(s.c)}</div><div class="item-sub">${s.why}</div></div><button class="btn btn-sm btn-primary" onclick="S.follow.add('${s.id}');RENDER.settings();toast('You now follow this law')">Follow</button><button class="btn btn-sm" onclick="S.dismissed.add('${s.id}');RENDER.settings();toast('Dismissed — Orlex learns from this')">Not relevant</button></div>`).join('')}</div>`:''}
+    <div class="panel"><div class="panel-header"><div class="panel-title">All laws in your jurisdictions ${tip('Ticked automatically from your relevance matrix. Follow or unfollow any law at any time, and choose its alert level. The jurisdiction follows the switch at the top.')}</div><span class="xs muted" id="cat-count"></span></div>
       <div class="panel-body" style="border-bottom:1px solid var(--border)">
         <div class="topbar-search" style="width:100%;padding:10px 14px;background:#fff;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7a8190" stroke-width="1.8"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="cat-q" style="font-size:14px" placeholder="Search ${CATALOG.length} laws, bylaws, rules and EU acts — e.g. waste, tax, cyber, Закон…" value="${esc(S.cat.q)}" oninput="S.cat.q=this.value;catRows()"></div>
         <div class="filters" style="margin:0">
@@ -4399,21 +4681,20 @@ RENDER.settings = function(){
           <select class="select" onchange="S.cat.area=this.value;catRows()"><option value="all">All areas</option>${areas.map(a=>`<option ${S.cat.area===a?'selected':''}>${a}</option>`).join('')}</select>
           <select class="select" onchange="S.cat.kind=this.value;catRows()"><option value="all">All types</option>${[...new Set(CATALOG.map(c=>c[2]))].map(k=>`<option ${S.cat.kind===k?'selected':''}>${k}</option>`).join('')}</select>
           <div class="seg">${[['all','All'],['Sector-specific','Sector-specific'],['Horizontal','Horizontal']].map(k=>`<button class="seg-btn ${S.cat.scope===k[0]?'active':''}" onclick="S.cat.scope='${k[0]}';RENDER.settings()">${k[1]}</button>`).join('')}</div>
-          <span class="xs muted">Jurisdiction follows the switch at the top</span>
         </div></div>
       <div style="overflow-x:auto"><table class="mx"><thead><tr><th>Follow</th><th>Law / act</th><th>Type</th><th>Area</th><th>Scope</th><th>Alerts</th><th></th></tr></thead><tbody id="cat-rows"></tbody></table></div></div>`;
   } else if(S.settings==='alerts'){
     const R=S.rules; const tg=(k,txt,sub)=>`<label class="check" style="justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--border)"><span><b class="small">${txt}</b><br><span class="xs muted">${sub}</span></span><label class="toggle"><input type="checkbox" ${R[k]?'checked':''} onchange="S.rules['${k}']=this.checked;toast(this.checked?'Rule on':'Rule off')"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></label>`;
     const immList = CATALOG.filter(c=>S.follow.has(c[0]) && S.level[c[0]]==='imm' && (S.jur==='all'||c[1]===S.jur));
-    b=`<div class="panel mb16"><div class="panel-header"><div><div class="panel-title">What makes an alert immediate</div><div class="panel-sub">Priority depends on the law and on the content of the change — not on whether it is a draft or adopted</div></div><button class="btn btn-sm btn-primary" onclick="toast('Alert rules saved')">Save</button></div><div class="panel-body">
+    b=`<div class="panel mb16"><div class="panel-header"><div class="panel-title">What makes an alert immediate ${tip('Priority depends on the law and on the content of the change — not on whether it is a draft or adopted. Everything else that is relevant goes into the weekly digest; news outside your scope goes into the monthly report.')}</div><button class="btn btn-sm btn-primary" onclick="toast('Alert rules saved')">Save</button></div><div class="panel-body">
       ${tg('fin','Financial impact','Fines, fees, taxes, new costs or capital investment')}
       <div class="row" style="gap:8px;padding:6px 0 4px 0"><span class="xs muted">Only when the estimated impact is at least</span><select class="select" style="padding:4px 8px;font-size:12px" onchange="S.rules.finMin=this.value;toast('Threshold: '+this.value)">${['Any amount','EUR 5,000','EUR 20,000','EUR 50,000'].map(x=>`<option ${R.finMin===x?'selected':''}>${x}</option>`).join('')}</select></div>
       ${tg('ops','Serious effect on daily operations','New procedures, reporting, staffing or working-time rules')}
       ${tg('deadline','A deadline is close','Consultation, application or compliance deadline within the next 14 days')}
       ${tg('calls','Calls and opportunities that match your profile','Grants, subsidies, invitations to working groups')}
       ${tg('versions','Every new version of a followed draft','Otherwise new versions without content impact go to the digest')}
-      <div class="notice mt12">Everything else that is relevant goes into the <b>weekly digest</b>. News outside your scope goes into the <b>monthly report</b>.</div></div></div>
-    <div class="panel mb16"><div class="panel-header"><div><div class="panel-title">Laws on immediate alerts · ${immList.length}</div><div class="panel-sub">Any change to these laws — including bylaws — alerts you immediately, whatever its content</div></div><button class="btn btn-sm" onclick="go('settings','laws')">Choose from all laws →</button></div>
+      </div></div>
+    <div class="panel mb16"><div class="panel-header"><div class="panel-title">Laws on immediate alerts · ${immList.length} ${tip('Any change to these laws — including bylaws — alerts you immediately, whatever its content.')}</div><button class="btn btn-sm" onclick="go('settings','laws')">Choose from all laws →</button></div>
       ${immList.map(c=>`<div class="list-row" style="cursor:default">${flag(c[1])}<div style="flex:1;min-width:0"><div class="item-title" style="font-size:13px">${catTitle(c)}</div><div class="item-sub">${c[2]} · ${c[3]}</div></div>${scopePill(c[4])}<button class="btn btn-xs" onclick="S.level['${c[0]}']='dig';RENDER.settings();toast('Moved to the weekly digest')">Remove</button></div>`).join('')||'<div class="empty">No laws on immediate alerts.</div>'}</div>
     <div class="grid g2">
       <div class="panel"><div class="panel-header"><div class="panel-title">Delivery channels</div></div><div class="panel-body">
@@ -4424,10 +4705,10 @@ RENDER.settings = function(){
         <div class="field"><label>Reminders before important dates</label>${['14 days before','7 days before','1 day before'].map((d,i)=>`<label class="check"><input type="checkbox" ${i?'checked':''} onchange="toast('Reminder ${d} '+(this.checked?'on':'off'))">${d}</label>`).join('')}</div></div></div></div>`;
   } else if(S.settings==='jurisdictions'){
     b=`<div class="grid g3 mb16">${['MK','AZ','EU'].map(j=>`<div class="panel"><div class="panel-header"><div class="row">${jurTag(j,true)}</div><span class="badge b-green">Active</span></div><div class="panel-body"><div class="xs muted mb8">Owner: ${PEOPLE[JUR[j].owner].name}</div><div class="section-h">Sources monitored</div>${JUR[j].sources.split(' · ').map(s=>`<label class="check" style="justify-content:space-between"><span class="small">${s}</span><label class="toggle"><input type="checkbox" checked onchange="toast('${s} '+(this.checked?'monitored':'paused'))"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></label>`).join('')}</div></div>`).join('')}</div>
-    <div class="panel mb16"><div class="panel-header"><div class="panel-title">Add a jurisdiction</div><span class="xs muted">Orlex prepares a relevance matrix for each new jurisdiction</span></div><div class="panel-body"><div class="grid g4">${[['RS','Serbia','Available'],['AL','Albania','Available'],['XK','Kosovo','Q1 2027'],['TX','Texas, USA','Pilot']].map(x=>`<div class="onb-step"><div class="row">${flag(x[0],22)}<b class="small">${x[1]}</b></div><p>${x[2]}</p><button class="btn btn-sm" onclick="this.textContent='Requested ✓';toast('Request sent — Orlex will prepare the matrix for ${x[1]}')">Add</button></div>`).join('')}</div></div></div>
+    <div class="panel mb16"><div class="panel-header"><div class="panel-title">Add a jurisdiction ${tip('Orlex prepares a relevance matrix for each new jurisdiction.')}</div></div><div class="panel-body"><div class="grid g4">${[['RS','Serbia','Available'],['AL','Albania','Available'],['XK','Kosovo','Q1 2027'],['TX','Texas, USA','Pilot']].map(x=>`<div class="onb-step"><div class="row">${flag(x[0],22)}<b class="small">${x[1]}</b></div><p>${x[2]}</p><button class="btn btn-sm" onclick="this.textContent='Requested ✓';toast('Request sent — Orlex will prepare the matrix for ${x[1]}')">Add</button></div>`).join('')}</div></div></div>
     <div class="panel"><div class="panel-header"><div class="panel-title">Preferred language</div></div><div class="panel-body">
       <div class="row wrap" style="gap:10px">${[['en','English'],['mk','Македонски']].map(l=>`<div class="option-card ${S.lang===l[0]?'sel':''}" style="margin:0;min-width:200px" onclick="setLang('${l[0]}');RENDER.settings()"><b>${l[1]}</b><div>${l[0]==='en'?'Titles, summaries and texts in English':'Наслови, резимеа и текстови на македонски'}</div></div>`).join('')}</div>
-      <div class="small muted mt12">Everything is shown in your preferred language only. Texts from Arizona and the EU are available in English. For Macedonian laws, the Macedonian text in the Official Gazette prevails.</div></div></div>`;
+      <div class="small mt12" style="color:var(--ink-2)">For Macedonian laws, the Macedonian text in the Official Gazette prevails. ${tip('Everything is shown in your preferred language only. Texts from Arizona and the EU are available in English.')}</div></div></div>`;
   } else {
     const ann = S.annual;
     b=`<div class="row between wrap mb16"><div class="seg">${[[false,'Monthly'],[true,'Annual — 2 months free']].map(x=>`<button class="seg-btn ${!!ann===x[0]?'active':''}" onclick="S.annual=${x[0]};RENDER.settings()">${x[1]}</button>`).join('')}</div><span class="xs muted">Prices per company, excluding VAT</span></div>
